@@ -4,6 +4,7 @@ import { Component, input } from '@angular/core';
 // Los trazos vienen de la colección libre Lucide (lucide.dev, licencia ISC).
 export type NombreIcono =
   | 'calendario'
+  | 'candado'
   | 'check'
   | 'check-circulo'
   | 'chispas'
@@ -19,8 +20,10 @@ export type NombreIcono =
   | 'mano-monedas'
   | 'menu'
   | 'moneda'
+  | 'persona'
   | 'personas'
-  | 'alcancia';
+  | 'alcancia'
+  | 'salir';
 
 @Component({
   selector: 'app-icono',

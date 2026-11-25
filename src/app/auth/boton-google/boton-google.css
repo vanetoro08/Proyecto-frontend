@@ -1,0 +1,26 @@
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c9cccb;
+  border-radius: 6px;
+  transition: all var(--transicion);
+
+  &:hover:not(:disabled) {
+    background: var(--color-vainilla);
+    transform: translateY(-2.5px);
+    box-shadow: 0 0 10px rgba(52, 38, 31, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
