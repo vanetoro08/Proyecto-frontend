@@ -1,0 +1,198 @@
+/* :host es la etiqueta <app-ilustracion-meta> misma */
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  height: 390px;
+  margin-inline: auto;
+
+  @media (min-width: 640px) {
+    height: 500px;
+  }
+}
+
+.tarjeta-fondo {
+  position: absolute;
+  top: 10%;
+  left: 7%;
+  width: 84%;
+  height: 72%;
+  border-radius: 34px;
+  background: var(--color-vainilla);
+  box-shadow: 0 20px 0 rgba(226, 197, 102, 0.22);
+  transform: rotate(-5deg);
+}
+
+.tarjeta {
+  position: absolute;
+  top: 6%;
+  left: 11%;
+  width: 84%;
+  height: 72%;
+  padding: 20px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 34px;
+  background: var(--color-agua);
+  box-shadow: 0 8px 0 var(--color-cafe);
+  transform: rotate(5deg);
+
+  @media (min-width: 640px) {
+    padding: 28px;
+  }
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 254, 250, 0.7);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.paginacion {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.tarjeta-cuerpo {
+  margin-top: 44px;
+}
+
+.meta-nombre {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #4a6b6c;
+}
+
+.meta-monto {
+  margin-top: 4px;
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+
+  @media (min-width: 640px) {
+    font-size: 48px;
+    line-height: 1;
+  }
+}
+
+.barra-progreso {
+  height: 12px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 254, 250, 0.7);
+}
+
+.barra-relleno {
+  width: 68%;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-naranja);
+}
+
+.meta-detalle {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a6b6c;
+}
+
+.tarjeta-pie {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #6fc7c9;
+}
+
+.avatar-tarjeta {
+  border-color: var(--color-agua);
+}
+
+.fondo-salmon {
+  background: #ffb596;
+}
+
+.avatar-mas {
+  background: var(--color-cafe);
+  color: var(--color-crema);
+  font-weight: 400;
+}
+
+.al-dia {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+
+  & app-icono {
+    width: 16px;
+    height: 16px;
+    color: var(--color-naranja);
+  }
+}
+
+/* ---------- Notas flotantes ---------- */
+.nota-aporte {
+  bottom: 5%;
+  left: -1%;
+
+  @media (min-width: 640px) {
+    left: -2%;
+  }
+}
+
+.nota-amigos {
+  top: 39%;
+  right: -1%;
+
+  @media (min-width: 640px) {
+    right: -5%;
+  }
+}
+
+.nota-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 24px;
+
+  & app-icono {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.nota-pequena {
+  font-size: 10px;
+  color: var(--color-texto-suave);
+}
+
+.nota-fuerte {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+}

@@ -1,0 +1,174 @@
+/* Barra fija arriba con fondo borroso */
+.barra {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(234, 223, 202, 0.8);
+  background: rgba(255, 254, 250, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.barra-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--ancho-maximo);
+  height: 76px;
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (min-width: 640px) {
+    padding-inline: 32px;
+  }
+}
+
+/* Logo */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover .marca-icono {
+    transform: rotate(-6deg);
+  }
+}
+
+.marca-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--color-naranja);
+  color: var(--color-crema);
+  box-shadow: 3px 3px 0 var(--color-salmon);
+  transition: transform var(--transicion);
+
+  & app-icono {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.marca-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+
+  @media (min-width: 640px) {
+    font-size: 17px;
+  }
+}
+
+/* Enlaces de escritorio: ocultos en celular */
+.enlaces {
+  display: none;
+  align-items: center;
+  gap: 32px;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.enlace {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-texto);
+  transition: color var(--transicion);
+
+  &:hover {
+    color: var(--color-naranja);
+  }
+}
+
+/* El botón Registrarme es más pequeño que el botón normal */
+.boton-registro {
+  padding: 10px 20px;
+  font-size: 13px;
+  transition: all var(--transicion);
+
+  &:hover {
+    transform: translateY(-2px);
+    background: var(--color-naranja-oscuro);
+    box-shadow: 0 6px 0 var(--color-salmon);
+  }
+
+  & app-icono {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transicion);
+  }
+
+  &:hover app-icono {
+    transform: rotate(45deg);
+  }
+}
+
+/* Hamburguesa */
+.hamburguesa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-arena);
+  border-radius: 9999px;
+  background: var(--color-crema);
+
+  & app-icono {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+/* Menú desplegable del celular */
+.menu-movil {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border-top: 1px solid var(--color-arena);
+  background: var(--color-crema);
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.enlace-movil {
+  padding: 12px;
+  border-radius: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--color-vainilla);
+  }
+}
+
+.boton-movil {
+  margin-top: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 20px;
+
+  &:hover {
+    transform: none;
+  }
+
+  & app-icono {
+    width: 16px;
+    height: 16px;
+  }
+}

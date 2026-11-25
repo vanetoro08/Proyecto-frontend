@@ -1,0 +1,46 @@
+<header class="barra">
+  <div class="barra-contenido">
+    <!-- Logo -->
+    <a routerLink="/" fragment="inicio" (click)="cerrarMenu()" class="marca">
+      <span class="marca-icono">
+        <app-icono nombre="corazon" [grosor]="2.3" />
+      </span>
+      <span class="marca-nombre">Vaquita viajera</span>
+    </a>
+
+    <!-- Menú de escritorio -->
+    <nav class="enlaces" aria-label="Navegación principal">
+      <a routerLink="/" fragment="como-funciona" class="enlace">Cómo funciona</a>
+      <a routerLink="/" fragment="usos" class="enlace">Para qué sirve</a>
+      <a routerLink="/login" class="enlace">Iniciar sesión</a>
+      <a routerLink="/registro" class="boton boton-registro">
+        Registrarme
+        <app-icono nombre="flecha-diagonal" />
+      </a>
+    </nav>
+
+    <!-- Botón hamburguesa (solo en celular) -->
+    <button
+      type="button"
+      (click)="alternarMenu()"
+      class="hamburguesa"
+      [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+      [attr.aria-expanded]="menuAbierto()"
+    >
+      <app-icono [nombre]="menuAbierto() ? 'equis' : 'menu'" />
+    </button>
+  </div>
+
+  <!-- Menú desplegable del celular -->
+  @if (menuAbierto()) {
+    <nav class="menu-movil" aria-label="Navegación móvil">
+      <a routerLink="/" fragment="como-funciona" (click)="cerrarMenu()" class="enlace-movil">Cómo funciona</a>
+      <a routerLink="/" fragment="usos" (click)="cerrarMenu()" class="enlace-movil">Para qué sirve</a>
+      <a routerLink="/login" (click)="cerrarMenu()" class="enlace-movil">Iniciar sesión</a>
+      <a routerLink="/registro" (click)="cerrarMenu()" class="boton boton-movil">
+        ¡Comenzar!
+        <app-icono nombre="flecha-derecha" />
+      </a>
+    </nav>
+  }
+</header>

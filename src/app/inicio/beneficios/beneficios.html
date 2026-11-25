@@ -1,0 +1,51 @@
+<section class="beneficios">
+  <div class="contenedor columnas">
+    <!-- Tarjeta con la gráfica -->
+    <div class="reveal ilustracion" aria-hidden="true">
+      <div class="tarjeta-fondo"></div>
+      <div class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <span class="tarjeta-titulo">Resumen del grupo</span>
+          <span class="chip">Esta semana</span>
+        </div>
+        <div class="cifra">
+          <span class="cifra-monto">$2,840</span>
+          <span class="cifra-cambio">+18%</span>
+        </div>
+        <div class="grafica">
+          @for (altura of barras; track $index; let i = $index) {
+            <span class="barra" [class.reciente]="i > 5" [style.height.%]="altura"></span>
+          }
+        </div>
+        <p class="tarjeta-nota">Cada aporte cuenta. Incluso el pequeño.</p>
+      </div>
+      <div class="nota-flotante float-slow nota-anotado">
+        <app-icono nombre="check-circulo" />
+        <span>Todo anotado,<br />nadie pregunta.</span>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div class="reveal">
+      <p class="antetitulo">Lo que cambia</p>
+      <h2 class="titulo-seccion">
+        Menos cuentas pendientes. <span class="resaltado">Más ganas de volver a verse</span>
+      </h2>
+      <p class="descripcion">
+        Hay conversaciones que se disfrutan más cuando no empiezan con
+        “¿cuánto te debo?”. Ahorra entre conocidos guarda los detalles para
+        que ustedes puedan quedarse con lo que importa.
+      </p>
+      <ul class="lista">
+        @for (beneficio of beneficios; track beneficio) {
+          <li class="item">
+            <span class="item-check">
+              <app-icono nombre="check" />
+            </span>
+            {{ beneficio }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

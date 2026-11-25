@@ -1,0 +1,43 @@
+<section id="inicio" class="hero">
+  <!-- Fondo: cuadrícula y manchas de color -->
+  <div class="hero-cuadricula"></div>
+  <div class="mancha mancha-agua"></div>
+  <div class="mancha mancha-vainilla"></div>
+
+  <div class="contenedor hero-columnas">
+    <!-- Columna de texto -->
+    <div class="hero-texto">
+      <div class="reveal etiqueta">
+        <app-icono nombre="chispas" />
+        Dinero claro, vínculos tranquilos
+      </div>
+
+      <h1 class="reveal reveal-delay-1 titulo">Ahorra y<br class="salto" />&ngsp;<span class="sin-cortes">presta entre</span><br class="salto" /> conocidos,<br class="salto" /><span class="titulo-naranja">sin perder<br class="salto" /> la cuenta<span class="subrayado"></span></span></h1>
+
+      <p class="reveal reveal-delay-2 descripcion">
+        La forma más simple de organizar dinero en grupo. Para ese viaje, esa
+        ayuda o ese proyecto que se disfruta mucho más cuando se construye
+        entre varios.
+      </p>
+
+      <div class="reveal reveal-delay-3 centrado">
+        <a routerLink="/registro" class="boton boton-hero">
+          ¡Comenzar!
+          <app-icono nombre="flecha-derecha" />
+        </a>
+      </div>
+
+      <div class="reveal prueba-social">
+        <span class="avatares">
+          @for (avatar of avatares; track avatar.iniciales) {
+            <span class="avatar" [class]="avatar.color">{{ avatar.iniciales }}</span>
+          }
+        </span>
+        <span>Pequeños acuerdos, grandes alivios.</span>
+      </div>
+    </div>
+
+    <!-- Columna de la tarjeta ilustrativa -->
+    <app-ilustracion-meta class="reveal reveal-delay-2 ilustracion" aria-hidden="true" />
+  </div>
+</section>

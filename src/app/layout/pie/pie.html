@@ -1,0 +1,93 @@
+<footer class="pie">
+  <div class="contenedor">
+    <div class="columnas">
+      <!-- Marca -->
+      <div>
+        <a routerLink="/" fragment="inicio" class="marca">
+          <span class="marca-icono">
+            <app-icono nombre="corazon" />
+          </span>
+          <span class="marca-nombre">Vaquita viajera</span>
+        </a>
+        <p class="lema">El lugar amable para poner el dinero en orden y seguir disfrutando juntos.</p>
+      </div>
+
+      <!-- Explora -->
+      <div>
+        <p class="columna-titulo">Explora</p>
+        <div class="columna-enlaces">
+          <a routerLink="/" fragment="como-funciona" class="enlace">Cómo funciona</a>
+          <a routerLink="/" fragment="usos" class="enlace">Para qué sirve</a>
+        </div>
+      </div>
+
+      <!-- Ayuda -->
+      <div>
+        <p class="columna-titulo">Ayuda</p>
+        <div class="columna-enlaces">
+          <a href="mailto:hola@ahorraentreconocidos.com" class="enlace enlace-correo">
+            <app-icono nombre="correo" />
+            Contáctanos
+          </a>
+          <button type="button" (click)="abrir('terminos')" class="enlace">Términos de uso</button>
+          <button type="button" (click)="abrir('privacidad')" class="enlace">Privacidad</button>
+        </div>
+      </div>
+
+      <!-- Redes -->
+      <div>
+        <p class="columna-titulo">Síguenos</p>
+        <div class="redes">
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" class="red" aria-label="Instagram">
+            <app-icono nombre="instagram" />
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="red" aria-label="LinkedIn">
+            <app-icono nombre="linkedin" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="creditos">
+      <span>© 2026 Vaquita viajera. Hecho para la vida real.</span>
+      <span>Diseñado para cuidar lo que compartimos.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Ventana de Términos o Privacidad -->
+@if (ventana()) {
+  <div
+    class="fondo-ventana"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ventana() === 'terminos' ? 'Términos de uso' : 'Privacidad'"
+  >
+    <div class="ventana">
+      <button type="button" (click)="cerrar()" class="cerrar" aria-label="Cerrar">
+        <app-icono nombre="equis" />
+      </button>
+
+      @if (ventana() === 'terminos') {
+        <p class="antetitulo">Términos de uso</p>
+        <h2 class="ventana-titulo">Acuerdos claros desde el inicio.</h2>
+        <p class="ventana-texto">
+          Ahorra entre conocidos es una herramienta para registrar acuerdos personales. Cada grupo decide sus
+          propios términos y se compromete a mantener la información actualizada y respetuosa.
+        </p>
+      } @else {
+        <p class="antetitulo">Privacidad</p>
+        <h2 class="ventana-titulo">Tu información, en buenas manos.</h2>
+        <p class="ventana-texto">
+          Solo usamos la información necesaria para ayudarte a organizar tus acuerdos. No vendemos tus datos ni
+          mostramos tus movimientos a personas fuera de tus grupos.
+        </p>
+      }
+
+      <p class="ventana-texto ventana-nota">
+        Esta versión de presentación es una demostración visual del producto. Para cualquier pregunta,
+        escríbenos a hola&#64;ahorraentreconocidos.com.
+      </p>
+    </div>
+  </div>
+}
