@@ -1,0 +1,19 @@
+/* Deja espacio arriba porque el menú es fijo y taparía el título */
+.pagina {
+  max-width: 470px;
+  margin-inline: auto;
+  padding: 142px 20px 96px;
+}
+
+.pagina-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.pagina-texto {
+  margin-top: 16px;
+  color: var(--color-texto);
+}

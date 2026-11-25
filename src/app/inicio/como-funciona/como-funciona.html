@@ -1,0 +1,28 @@
+<section id="como-funciona" class="como-funciona">
+  <div class="contenedor">
+    <div class="reveal encabezado">
+      <div>
+        <p class="antetitulo">Sin manual de instrucciones</p>
+        <h2 class="titulo-seccion">
+          Ponerse de acuerdo toma <span class="resaltado">menos de lo que imaginas</span>
+        </h2>
+      </div>
+      <span class="numeracion" aria-hidden="true">01—03</span>
+    </div>
+
+    <div class="pasos">
+      @for (paso of pasos; track paso.numero; let i = $index) {
+        <article class="reveal paso" [class]="'reveal-delay-' + (i + 1)">
+          <div class="paso-cabecera">
+            <span class="paso-numero">{{ paso.numero }}</span>
+            <span class="paso-icono">
+              <app-icono [nombre]="paso.icono" />
+            </span>
+          </div>
+          <h3 class="paso-titulo">{{ paso.titulo }}</h3>
+          <p class="paso-texto">{{ paso.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

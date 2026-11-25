@@ -1,0 +1,43 @@
+<div class="plan-cabecera">
+  <div class="plan-titulo">
+    <span class="plan-icono">
+      <app-icono nombre="moneda" />
+    </span>
+    <div>
+      <p class="plan-estado">En marcha</p>
+      <p class="plan-nombre">Plan de amigos</p>
+    </div>
+  </div>
+  <span class="plan-activo">Activo</span>
+</div>
+
+<div class="plan-cifras">
+  <div>
+    <p class="plan-etiqueta">Total acumulado</p>
+    <p class="plan-monto">{{ monto() }}</p>
+  </div>
+  <p class="plan-meta">{{ meta() }}</p>
+</div>
+
+<div class="plan-barra">
+  <div class="plan-relleno"></div>
+</div>
+
+<div class="plan-fecha">
+  <span class="fecha">
+    <app-icono nombre="calendario" />
+    {{ fecha() }}
+  </span>
+  <app-icono nombre="flecha-diagonal" class="fecha-flecha" />
+</div>
+
+<div class="plan-pie">
+  <div class="avatares">
+    <span class="avatar avatar-plan fondo-limon">M</span>
+    <span class="avatar avatar-plan fondo-cielo">L</span>
+    <span class="avatar avatar-plan fondo-durazno">A</span>
+    <span class="avatar avatar-plan fondo-beige">J</span>
+    <span class="avatar avatar-plan avatar-oscuro">+1</span>
+  </div>
+  <span class="grupo">Grupo cercano</span>
+</div>

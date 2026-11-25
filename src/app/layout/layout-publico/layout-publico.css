@@ -1,0 +1,7 @@
+.marco {
+  min-height: 100dvh;
+  overflow: hidden;
+  /* las manchas de color no crean scroll horizontal */
+  background: var(--color-crema);
+  color: var(--color-cafe);
+}

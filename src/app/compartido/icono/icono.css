@@ -1,0 +1,13 @@
+/* :host es la etiqueta <app-icono> misma.
+   Tamaño por defecto 24 px; quien lo usa lo cambia con una clase. */
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
