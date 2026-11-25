@@ -1,4 +1,77 @@
-<section class="pagina">
-  <h1 class="pagina-titulo">Crea tu cuenta</h1>
-  <p class="pagina-texto">Aquí irá el formulario de registro.</p>
-</section>
+<form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario-cuenta" novalidate>
+  <h2 class="cuenta-titulo">Registrarse</h2>
+  <div class="redes-cuenta">
+    <app-boton-google etiqueta="Registrarse con Google" [deshabilitado]="enviando()" (presionado)="registrarConGoogle()" />
+  </div>
+  <p class="cuenta-texto">Usa tu correo electrónico para registrarte</p>
+
+  <label class="campo-cuenta" [class.invalido]="!!error('nombre')">
+    <app-icono nombre="persona" />
+    <span class="solo-lector">Nombre</span>
+    <input
+      type="text"
+      formControlName="nombre"
+      placeholder="Nombre"
+      autocomplete="name"
+      [attr.aria-invalid]="!!error('nombre')"
+      [attr.aria-describedby]="error('nombre') ? 'error-nombre' : null"
+    />
+  </label>
+  @if (error('nombre'); as mensaje) {
+    <p id="error-nombre" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <label class="campo-cuenta" [class.invalido]="!!error('email')">
+    <app-icono nombre="correo" />
+    <span class="solo-lector">Correo</span>
+    <input
+      type="email"
+      formControlName="email"
+      placeholder="Correo"
+      autocomplete="email"
+      [attr.aria-invalid]="!!error('email')"
+      [attr.aria-describedby]="error('email') ? 'error-email' : null"
+    />
+  </label>
+  @if (error('email'); as mensaje) {
+    <p id="error-email" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <label class="campo-cuenta" [class.invalido]="!!error('password')">
+    <app-icono nombre="candado" />
+    <span class="solo-lector">Contraseña</span>
+    <input
+      type="password"
+      formControlName="password"
+      placeholder="Contraseña (mínimo 8)"
+      autocomplete="new-password"
+      [attr.aria-invalid]="!!error('password')"
+      [attr.aria-describedby]="error('password') ? 'error-password' : null"
+    />
+  </label>
+  @if (error('password'); as mensaje) {
+    <p id="error-password" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <label class="campo-cuenta" [class.invalido]="!!errorConfirmar()">
+    <app-icono nombre="candado" />
+    <span class="solo-lector">Confirmar contraseña</span>
+    <input
+      type="password"
+      formControlName="confirmar"
+      placeholder="Confirmar contraseña"
+      autocomplete="new-password"
+      [attr.aria-invalid]="!!errorConfirmar()"
+      [attr.aria-describedby]="errorConfirmar() ? 'error-confirmar' : null"
+    />
+  </label>
+  @if (errorConfirmar(); as mensaje) {
+    <p id="error-confirmar" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <button type="submit" class="boton-cuenta boton-cuenta-registro" [disabled]="formulario.invalid || enviando()">
+    {{ enviando() ? 'Creando cuenta...' : 'Registrarse' }}
+  </button>
+
+  <p class="cambiar-formulario">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+</form>

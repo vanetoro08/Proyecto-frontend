@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { ListaAvisos } from './compartido/lista-avisos/lista-avisos';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ListaAvisos],
   selector: 'app-root',
   templateUrl: './app.html',
 })

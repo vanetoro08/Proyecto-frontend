@@ -1,0 +1,28 @@
+<section class="pagina-acceso">
+  <div class="caja" [class.toggle]="registro()">
+    <!-- Formulario de inicio de sesión -->
+    <div class="lado lado-login">
+      <app-login class="formulario formulario-login" [inert]="registro()" />
+    </div>
+
+    <!-- Formulario de registro -->
+    <div class="lado lado-registro">
+      <app-registro class="formulario formulario-registro" [inert]="!registro()" />
+    </div>
+
+    <!-- Panel lateral de bienvenida (solo en pantallas grandes) -->
+    <aside class="bienvenida">
+      <article class="mensaje mensaje-registro" [inert]="registro()">
+        <h3>¡Bienvenido!</h3>
+        <p>Ingresa tus datos personales para usar todas las funciones del sitio</p>
+        <a routerLink="/registro" class="boton-borde">Registrarse</a>
+      </article>
+
+      <article class="mensaje mensaje-login" [inert]="!registro()">
+        <h3>¡Hola!</h3>
+        <p>Si ya tienes una cuenta, inicia sesión para seguir con tus planes</p>
+        <a routerLink="/login" class="boton-borde">Iniciar sesión</a>
+      </article>
+    </aside>
+  </div>
+</section>
