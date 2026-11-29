@@ -423,3 +423,238 @@ a {
     display: none;
   }
 }
+
+/* =========================================================
+   7. Parte privada (después de iniciar sesión)
+   Piezas del mockup "con estilo (suave)" que usan Viajes,
+   Préstamos, Resumen y Perfil. Si algo se repite en dos
+   páginas o más, va aquí; si es de una sola, va en su .css.
+   ========================================================= */
+
+/* Fondo con puntitos, como papel punteado */
+.fondo-punteado {
+  background-color: var(--color-crema);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-cafe) 4.5%, transparent) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+
+/* Título grande de cada página privada */
+.titulo-privado {
+  margin-top: 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+
+  @media (min-width: 768px) {
+    font-size: 46px;
+  }
+}
+
+/* Palabra subrayada como con marcador. Por defecto amarillo;
+   con .marcador-cielo queda azul */
+.marcador {
+  padding-inline: 5px;
+  background: linear-gradient(transparent 55%, var(--color-limon) 55%, var(--color-limon) 92%, transparent 92%);
+
+  &.marcador-cielo {
+    background: linear-gradient(transparent 55%, var(--color-cielo) 55%, var(--color-cielo) 92%, transparent 92%);
+  }
+}
+
+/* Caja principal: borde café fino y sombra sólida corrida */
+.caja {
+  border: 1px solid var(--color-cafe);
+  border-radius: 28px;
+  background: var(--color-crema);
+  box-shadow: 3px 3px 0 var(--color-cafe);
+}
+
+/* Tarjeta de una lista (un viaje, una solicitud...) */
+.tarjeta {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  background: var(--color-crema);
+  box-shadow: 0 3px 0 var(--color-cafe);
+  transition: transform var(--transicion);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Botones de la parte privada. Texto café sobre naranja
+   para que se lea bien (contraste) */
+.boton-principal,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--transicion);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  & app-icono {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+}
+
+.boton-principal {
+  background: var(--color-naranja);
+  box-shadow: 0 2px 0 var(--color-cafe);
+}
+
+.boton-secundario {
+  background: var(--color-crema);
+}
+
+/* Campo de formulario redondeado */
+.campo-privado {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-cielo);
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-ladrillo);
+  }
+}
+
+/* Etiqueta redonda (personas invitadas, distancia, estados) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Nota tipo post-it, un poco torcida */
+.post-it {
+  padding: 14px 16px;
+  background: var(--color-limon);
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--color-cafe) 14%, transparent);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  transform: rotate(-1.8deg);
+
+  &.post-it-cielo {
+    background: var(--color-cielo);
+    transform: rotate(1.8deg);
+  }
+}
+
+/* Cinta pegada arriba de una caja (la caja debe tener position: relative) */
+.cinta {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  translate: -50% 0;
+  background: color-mix(in srgb, var(--color-cielo) 85%, transparent);
+  rotate: -1.8deg;
+}
+
+/* Tiquete (pase de abordar) con los dos cortes redondos a los lados.
+   Dentro: .tiquete-arriba y .tiquete-abajo */
+.tiquete {
+  position: relative;
+  border: 1px solid var(--color-cafe);
+  border-radius: 20px;
+  background: var(--color-limon);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: var(--altura-corte, 96px);
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--color-cafe);
+    border-radius: 9999px;
+    background: var(--color-crema);
+  }
+
+  &::before {
+    left: -12px;
+  }
+
+  &::after {
+    right: -12px;
+  }
+}
+
+.tiquete-arriba {
+  padding: 18px 20px 16px;
+  border-bottom: 1px dashed var(--color-cafe);
+}
+
+.tiquete-abajo {
+  padding: 14px 20px 18px;
+}
+
+/* Recuadro punteado para "Suelta aquí" y estados vacíos */
+.zona-punteada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px;
+  border: 1.5px dashed var(--color-cafe);
+  border-radius: 16px;
+  text-align: center;
+}
+
