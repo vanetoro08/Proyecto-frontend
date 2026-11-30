@@ -1,1 +1,70 @@
-<app-en-construccion titulo="Mi perfil" encargado="Kate" />
+<header>
+  <p class="antetitulo">Tu cuenta</p>
+  <h1 class="titulo-privado">Hola, <span class="marcador">{{ nombre() }}</span></h1>
+</header>
+
+<div class="rejilla">
+  <section class="caja tarjeta-cuenta" aria-labelledby="titulo-cuenta">
+    <span class="cinta" aria-hidden="true"></span>
+    <span class="avatar-grande" aria-hidden="true">{{ iniciales() }}</span>
+    <h2 id="titulo-cuenta" class="nombre">{{ nombre() }}</h2>
+    <p class="correo">{{ correo() }}</p>
+    <ul class="chips">
+      <li class="chip">
+        <app-icono [nombre]="conGoogle() ? 'chispas' : 'correo'" />
+        {{ conGoogle() ? 'Cuenta de Google' : 'Correo verificado' }}
+      </li>
+      @if (miembroDesde()) {
+        <li class="chip">
+          <app-icono nombre="calendario" />
+          Desde {{ miembroDesde() }}
+        </li>
+      }
+    </ul>
+
+    <dl class="datos">
+      <div class="dato">
+        <dt>Viajes en los que estás</dt>
+        <dd>{{ totalViajes() ?? '…' }}</dd>
+      </div>
+      <div class="dato">
+        <dt>Metas cumplidas</dt>
+        <dd>{{ metasCumplidas() ?? '…' }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="columna">
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" class="caja formulario" novalidate>
+      <h2 class="subtitulo">¿Cómo te llamamos?</h2>
+      <p class="ayuda">Así te ven las personas que invitas a tus viajes.</p>
+      <label for="nombre-perfil" class="solo-lector">Nombre</label>
+      <div class="fila">
+        <input
+          id="nombre-perfil"
+          type="text"
+          class="campo-privado"
+          formControlName="nombre"
+          autocomplete="name"
+          [attr.aria-invalid]="!!errorNombre()"
+          [attr.aria-describedby]="errorNombre() ? 'error-nombre-perfil' : null"
+        />
+        <button type="submit" class="boton-principal" [disabled]="formulario.pristine || guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+      @if (errorNombre(); as mensaje) {
+        <p id="error-nombre-perfil" class="campo-error">{{ mensaje }}</p>
+      }
+    </form>
+
+    <section class="caja salir" aria-labelledby="titulo-salir">
+      <h2 id="titulo-salir" class="subtitulo">¿Te vas?</h2>
+      <p class="ayuda">Tus viajes y aportes quedan guardados para cuando vuelvas.</p>
+      <button type="button" class="boton-secundario" (click)="cerrarSesion()">
+        <app-icono nombre="salir" />
+        Cerrar sesión
+      </button>
+    </section>
+  </div>
+</div>
