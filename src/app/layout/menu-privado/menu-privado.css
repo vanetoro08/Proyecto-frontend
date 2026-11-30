@@ -1,0 +1,98 @@
+/* Celular primero: barra fija abajo con 4 opciones */
+.menu {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  padding: 8px 8px 14px;
+  border-top: 1px solid var(--color-cafe);
+  background: var(--color-crema);
+
+  /* Computador: columna a la izquierda */
+  @media (min-width: 900px) {
+    position: static;
+    padding: 0;
+    border-top: 0;
+    background: transparent;
+  }
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--color-cafe);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color var(--transicion);
+
+  & app-icono {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: var(--color-vainilla);
+  }
+
+  /* routerLinkActive pone la clase .activa en la página abierta */
+  &.activa {
+    border-color: var(--color-cafe);
+    background: var(--color-naranja);
+    font-weight: 800;
+  }
+
+  @media (min-width: 900px) {
+    flex-direction: row;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-size: 15px;
+
+    & app-icono {
+      width: 18px;
+      height: 18px;
+    }
+
+    &.activa {
+      box-shadow: 3px 3px 0 var(--color-cafe);
+    }
+  }
+}
+
+/* Post-it del menú: solo en computador */
+.nota {
+  display: none;
+
+  @media (min-width: 900px) {
+    display: block;
+    margin-top: 28px;
+    padding: 16px 14px;
+    background: var(--color-limon);
+    box-shadow: 0 10px 18px color-mix(in srgb, var(--color-cafe) 14%, transparent);
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.4;
+    transform: rotate(-1.8deg);
+  }
+}
