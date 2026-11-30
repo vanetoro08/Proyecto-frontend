@@ -1,0 +1,47 @@
+/* La forma del tiquete (.tiquete, .tiquete-arriba, .tiquete-abajo) está en styles.css.
+   Aquí van los textos y la versión azul. */
+.tiquete {
+  /* Los cortes laterales quedan a la altura de la línea punteada */
+  --altura-corte: 104px;
+  rotate: 0.5deg;
+
+  /* Uno sí, uno no: el padre pone la clase .alterno en el tiquete impar */
+  :host(.alterno) & {
+    background: var(--color-cielo);
+    rotate: -0.5deg;
+  }
+}
+
+.tipo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.destino {
+  margin-top: 6px;
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lugar {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.parte {
+  font-size: 14px;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+
+  & button {
+    flex: 1;
+  }
+}

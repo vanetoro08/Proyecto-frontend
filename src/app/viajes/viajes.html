@@ -1,1 +1,101 @@
-<app-en-construccion titulo="Viajes" encargado="Kate" />
+<header class="encabezado">
+  <div>
+    <p class="antetitulo">Tus viajes</p>
+    <h1 class="titulo-privado">Planea el próximo,<br />con <span class="marcador">tu gente</span></h1>
+  </div>
+  <a routerLink="nuevo" class="boton-principal">
+    <app-icono nombre="mas" />
+    Nuevo viaje
+  </a>
+</header>
+
+<!-- Lugares de interés y Mi lista: los hace Nicolás en feature/lugares-geolocalizacion
+     y feature/mi-lista-drag-drop. Cuando estén, su componente reemplaza este recuadro. -->
+<section class="zona-punteada espacio-lugares" aria-label="Lugares de interés">
+  <strong>Lugares de interés y Mi lista</strong>
+  <span>Los está haciendo Nicolás</span>
+</section>
+
+<div class="columnas">
+  <section aria-labelledby="titulo-mis-viajes">
+    <div class="cabeza-bloque">
+      <h2 id="titulo-mis-viajes" class="titulo-bloque">Viajes en los que estás</h2>
+      <span class="pista">Toca uno para ver el resumen</span>
+    </div>
+
+    @let listaViajes = viajes();
+    @if (listaViajes.estado === 'cargando') {
+      <div class="lista" role="status" aria-label="Cargando tus viajes">
+        <span class="esqueleto"></span>
+        <span class="esqueleto"></span>
+      </div>
+    } @else if (listaViajes.estado === 'error') {
+      <div class="problema" role="alert">
+        <p>No pudimos traer tus viajes. Revisa tu conexión.</p>
+        <button type="button" class="boton-secundario" (click)="reintentar()">Reintentar</button>
+      </div>
+    } @else {
+      <ul class="lista">
+        @for (viaje of listaViajes.datos; track viaje.id) {
+          <li><app-tarjeta-viaje [viaje]="viaje" (abrir)="abrir(viaje)" /></li>
+        } @empty {
+          <li class="zona-punteada vacio">
+            <app-icono nombre="avion" />
+            <strong>Aún no estás en ningún viaje</strong>
+            <span>Crea uno e invita a tu gente, o espera a que alguien te invite.</span>
+            <a routerLink="nuevo" class="boton-principal">Crear mi primer viaje</a>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section aria-labelledby="titulo-invitaciones">
+    @let listaInvitaciones = invitaciones();
+    <div class="cabeza-bloque">
+      <h2 id="titulo-invitaciones" class="titulo-bloque">
+        Te invitaron
+        @if (listaInvitaciones.estado === 'listo' && listaInvitaciones.datos.length > 0) {
+          <span class="contador" [attr.aria-label]="listaInvitaciones.datos.length + ' invitaciones'">
+            {{ listaInvitaciones.datos.length }}
+          </span>
+        }
+      </h2>
+    </div>
+
+    @if (listaInvitaciones.estado === 'cargando') {
+      <div class="lista" role="status" aria-label="Cargando tus invitaciones">
+        <span class="esqueleto alto"></span>
+      </div>
+    } @else if (listaInvitaciones.estado === 'error') {
+      <div class="problema" role="alert">
+        <p>No pudimos traer tus invitaciones.</p>
+        <button type="button" class="boton-secundario" (click)="reintentar()">Reintentar</button>
+      </div>
+    } @else {
+      <ul class="lista tiquetes">
+        @for (invitacion of listaInvitaciones.datos; track invitacion.id; let impar = $odd) {
+          <li>
+            <app-tiquete-invitacion
+              [class.alterno]="impar"
+              [invitacion]="invitacion"
+              [procesando]="respondiendo() === invitacion.id"
+              (aceptar)="responder(invitacion, true)"
+              (rechazar)="responder(invitacion, false)"
+            />
+          </li>
+        } @empty {
+          <li class="zona-punteada vacio">
+            <app-icono nombre="correo" />
+            <strong>No tienes invitaciones</strong>
+            <span>Cuando alguien te invite a un viaje, aparece aquí para que decidas.</span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
+
+@if (viajeAbierto(); as viaje) {
+  <app-ventana-viaje [viaje]="viaje" (cerrar)="cerrarVentana()" />
+}

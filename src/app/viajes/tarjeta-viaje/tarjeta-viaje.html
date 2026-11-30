@@ -1,0 +1,37 @@
+<button type="button" class="tarjeta" (click)="abrir.emit()">
+  <span class="cabeza">
+    <span>
+      <span class="nombre">{{ viaje().nombre }}</span>
+      <span class="detalle">{{ viaje().lugar }} · {{ quien() }}</span>
+    </span>
+
+    <span class="avatares" [attr.aria-label]="viaje().participantes.length + ' personas en el viaje'">
+      @for (persona of avatares(); track persona.nombre; let i = $index) {
+        <span
+          class="avatar"
+          [class.fondo-limon]="i % 3 === 0"
+          [class.fondo-cielo]="i % 3 === 1"
+          [class.fondo-durazno]="i % 3 === 2"
+          aria-hidden="true"
+          >{{ persona.iniciales }}</span
+        >
+      }
+      @if (sobrantes() > 0) {
+        <span class="avatar fondo-crema" aria-hidden="true">+{{ sobrantes() }}</span>
+      }
+    </span>
+  </span>
+
+  <span class="avance">
+    <app-barra-alcancia [porcentaje]="avance()" />
+    <span class="porcentaje">{{ avance() }}%</span>
+  </span>
+
+  <span class="texto">
+    @if (avance() >= 100) {
+      Meta completa. ¡A empacar maletas!
+    } @else {
+      Llevan {{ viaje().recaudado | dinero: viaje().moneda }} de {{ viaje().meta | dinero: viaje().moneda }}
+    }
+  </span>
+</button>

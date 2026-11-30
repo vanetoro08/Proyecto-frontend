@@ -1,0 +1,252 @@
+/* <dialog> abierto con showModal(): queda encima de todo */
+.ventana {
+  width: min(620px, calc(100% - 32px));
+  max-height: calc(100% - 48px);
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--color-cafe);
+  border-radius: 30px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  box-shadow: 3px 3px 0 var(--color-cafe);
+
+  /* El fondo oscuro que pone el navegador detrás de la ventana */
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-cafe) 60%, transparent);
+  }
+
+  /* En celular ocupa toda la pantalla */
+  @media (max-width: 639px) {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-height: calc(100vh - 48px);
+  padding: 28px;
+  overflow-y: auto;
+
+  @media (max-width: 639px) {
+    height: 100%;
+    max-height: 100%;
+    padding: 20px 18px 0;
+  }
+}
+
+.nota {
+  position: absolute;
+  top: -14px;
+  right: 76px;
+  font-size: 13px;
+
+  @media (max-width: 639px) {
+    display: none;
+  }
+}
+
+.cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulo {
+  margin-top: 8px;
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.cerrar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  cursor: pointer;
+
+  & app-icono {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  background: var(--color-vainilla);
+  font-size: 14px;
+}
+
+.cerdito {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  stroke: var(--color-cafe);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .cuerpo {
+    fill: var(--color-crema);
+  }
+
+  .lleno {
+    fill: var(--color-naranja);
+  }
+
+  .trazo {
+    fill: none;
+  }
+}
+
+.cifra {
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.subtitulo {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.personas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .nombre {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+
+  .aporte {
+    font-size: 14px;
+  }
+}
+
+.avatar-grande {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-limon);
+  font-size: 12px;
+  font-weight: 800;
+
+  &.pendiente {
+    border-style: dashed;
+    background: var(--color-crema);
+  }
+}
+
+.chip {
+  &.completo {
+    background: var(--color-agua);
+  }
+
+  &.pendiente {
+    border-style: dashed;
+  }
+}
+
+.celebracion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  background: var(--color-agua);
+  font-weight: 800;
+}
+
+.aportar {
+  padding: 18px;
+  border-radius: 22px;
+
+  /* En celular el campo del aporte queda pegado abajo */
+  @media (max-width: 639px) {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -18px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.etiqueta {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ayuda {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-texto);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+
+  .campo-privado {
+    flex: 1 1 160px;
+  }
+}
+
+.prestamo {
+  margin-top: 12px;
+  font-size: 13px;
+
+  & a {
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: var(--color-naranja);
+    text-decoration-thickness: 3px;
+  }
+}

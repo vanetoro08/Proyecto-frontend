@@ -14,19 +14,29 @@ export interface Viaje {
   moneda: string; // 'COP', 'USD', ...
   meta: number; // monto total que quieren juntar
   aportePorPersona: number;
+  recaudado: number; // suma de todos los aportes; se actualiza con cada aporte
   creadorId: string;
   creadorNombre: string;
-  participantes: string[]; // ids de los usuarios que aceptaron
+  participantes: string[]; // ids de los usuarios que ya están en el viaje
+  nombres: Record<string, string>; // id del usuario -> nombre, para mostrar quién va
+  invitados: string[]; // correos que todavía no responden la invitación
   creadoEn: Timestamp;
 }
 
 export type EstadoInvitacion = 'pendiente' | 'aceptada' | 'rechazada';
 
-// Colección "Invitaciones"
+// Colección "Invitaciones". El id del documento es "<viajeId>_<correo>",
+// así una misma persona no puede quedar invitada dos veces al mismo viaje.
+// Copia algunos datos del viaje porque quien recibe la invitación
+// todavía no puede leer el viaje (no es participante).
 export interface Invitacion {
   id: string;
   viajeId: string;
   nombreViaje: string;
+  lugar: string;
+  moneda: string;
+  meta: number;
+  aportePorPersona: number;
   deUsuarioId: string;
   deNombre: string;
   paraEmail: string;
