@@ -1,0 +1,167 @@
+<a routerLink="/app/viajes" class="volver">
+  <app-icono nombre="flecha-izquierda-corta" />
+  Volver a mis viajes
+</a>
+
+<header class="encabezado">
+  <p class="antetitulo">Nuevo viaje</p>
+  <h1 class="titulo-privado">Arma la <span class="marcador">vaquita</span></h1>
+  <p class="intro">Pon la meta, invita a tu gente y que cada quien vaya aportando su parte.</p>
+  <p class="post-it post-it-cielo consejo" aria-hidden="true">Tip: entre más gente, menos le toca a cada uno.</p>
+</header>
+
+<form [formGroup]="formulario" (ngSubmit)="crear()" class="caja formulario" [class.tema-agua]="temaAgua()" novalidate>
+  <!-- 1. Nombre del viaje -->
+  <div class="fila">
+    <label for="nombre" class="etiqueta">Nombre del viaje</label>
+    <div class="control">
+      <div class="con-boton">
+        <input
+          id="nombre"
+          type="text"
+          class="campo-privado"
+          formControlName="nombre"
+          autocomplete="off"
+          [attr.aria-invalid]="!!error('nombre')"
+          [attr.aria-describedby]="error('nombre') ? 'error-nombre' : null"
+        />
+        <button type="button" class="boton-secundario decorar" (click)="decorar()">Decóralo</button>
+      </div>
+      @if (error('nombre'); as mensaje) {
+        <p id="error-nombre" class="campo-error">{{ mensaje }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- 2. Moneda -->
+  <div class="fila">
+    <label for="moneda" class="etiqueta">Moneda</label>
+    <div class="control">
+      <select id="moneda" class="campo-privado" formControlName="moneda">
+        @for (moneda of monedas; track moneda.codigo) {
+          <option [value]="moneda.codigo">{{ moneda.codigo }} · {{ moneda.nombre }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- 3. Lugar -->
+  <div class="fila">
+    <label for="lugar" class="etiqueta">Lugar</label>
+    <div class="control">
+      <input
+        id="lugar"
+        type="text"
+        class="campo-privado"
+        formControlName="lugar"
+        placeholder="Ej. Nevado del Ruiz"
+        [attr.aria-invalid]="!!error('lugar')"
+        [attr.aria-describedby]="error('lugar') ? 'error-lugar' : null"
+      />
+      @if (error('lugar'); as mensaje) {
+        <p id="error-lugar" class="campo-error">{{ mensaje }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- 4. Monto objetivo (con el conversor al lado) -->
+  <div class="fila">
+    <label for="meta" class="etiqueta">Monto objetivo</label>
+    <div class="control">
+      <input
+        id="meta"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        class="campo-privado"
+        formControlName="meta"
+        placeholder="1200000"
+        [attr.aria-invalid]="!!error('meta')"
+        [attr.aria-describedby]="error('meta') ? 'error-meta' : null"
+      />
+      @if (error('meta'); as mensaje) {
+        <p id="error-meta" class="campo-error">{{ mensaje }}</p>
+      }
+      <!-- Conversor de moneda: lo hace Nicolás en feature/conversor.
+           Su componente reemplaza este recuadro. -->
+      <div class="zona-punteada conversor">Conversor de moneda (lo hace Nicolás)</div>
+    </div>
+  </div>
+
+  <!-- 5. Aporte por persona -->
+  <div class="fila">
+    <label for="aporte" class="etiqueta">Aporte por persona</label>
+    <div class="control">
+      <div class="con-boton">
+        <input
+          id="aporte"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          class="campo-privado"
+          formControlName="aportePorPersona"
+          placeholder="300000"
+          [attr.aria-invalid]="!!error('aportePorPersona')"
+          [attr.aria-describedby]="error('aportePorPersona') ? 'error-aporte' : 'ayuda-aporte'"
+        />
+        @if (personasNecesarias(); as personas) {
+          <span id="ayuda-aporte" class="ayuda">Con {{ personas }} {{ personas === 1 ? 'persona completa' : 'personas completan' }} la meta</span>
+        }
+      </div>
+      @if (error('aportePorPersona'); as mensaje) {
+        <p id="error-aporte" class="campo-error">{{ mensaje }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- 6. Invitar a -->
+  <div class="fila">
+    <label for="correo-nuevo" class="etiqueta">Invitar a</label>
+    <div class="control">
+      <div class="con-boton">
+        <input
+          id="correo-nuevo"
+          type="email"
+          class="campo-privado"
+          placeholder="correo@ejemplo.com"
+          autocomplete="off"
+          [formControl]="correoNuevo"
+          (keydown.enter)="agregarInvitado($event)"
+          [attr.aria-invalid]="!!errorCorreo()"
+          [attr.aria-describedby]="errorCorreo() ? 'error-correo' : null"
+        />
+        <button type="button" class="agregar" (click)="agregarInvitado()" aria-label="Agregar invitado">
+          <app-icono nombre="mas" />
+        </button>
+      </div>
+      @if (errorCorreo(); as mensaje) {
+        <p id="error-correo" class="campo-error">{{ mensaje }}</p>
+      }
+      @if (invitados().length > 0) {
+        <ul class="invitados" aria-label="Personas invitadas">
+          @for (correo of invitados(); track correo; let i = $index) {
+            <li class="chip" [class.fondo-cielo]="i % 3 === 0" [class.fondo-limon]="i % 3 === 1" [class.fondo-crema]="i % 3 === 2">
+              {{ correo }}
+              <button type="button" class="quitar" (click)="quitarInvitado(correo)" [attr.aria-label]="'Quitar a ' + correo">
+                <app-icono nombre="equis" />
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <footer class="pie">
+    <p class="tema">
+      ¿No te gusta el estilo?
+      <button type="button" class="cambiar" [attr.aria-pressed]="temaAgua()" (click)="cambiarTema()">¡Cámbialo acá!</button>
+    </p>
+    <div class="acciones">
+      <a routerLink="/app/viajes" class="boton-secundario">Cancelar</a>
+      <button type="submit" class="boton-principal" [disabled]="enviando()">
+        {{ enviando() ? 'Creando…' : 'Crear viaje y enviar invitaciones' }}
+      </button>
+    </div>
+  </footer>
+</form>

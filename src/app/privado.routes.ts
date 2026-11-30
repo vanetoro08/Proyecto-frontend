@@ -19,6 +19,11 @@ export const rutasPrivadas: Routes = [
         loadComponent: () => import('./viajes/viajes').then((m) => m.Viajes),
       },
       {
+        path: 'viajes/nuevo',
+        title: 'Nuevo viaje · Vaquita viajera',
+        loadComponent: () => import('./viajes/nuevo-viaje/nuevo-viaje').then((m) => m.NuevoViaje),
+      },
+      {
         path: 'prestamos',
         title: 'Préstamos · Vaquita viajera',
         loadComponent: () => import('./prestamos/prestamos').then((m) => m.Prestamos),
