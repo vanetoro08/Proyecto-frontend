@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Sesion } from '../../auth/sesion';
 import { Usuarios } from '../../auth/usuarios';
@@ -20,7 +20,8 @@ export class LayoutPrivado implements OnInit {
   private avisos = inject(Avisos);
   private router = inject(Router);
 
-  protected readonly nombre = signal('');
+  // Viene de Usuarios para que cambie apenas se edita en Mi perfil
+  protected readonly nombre = this.usuarios.nombreActual;
 
   // "Kate Ceballos" -> "KC"
   protected readonly iniciales = computed(() =>
@@ -36,8 +37,7 @@ export class LayoutPrivado implements OnInit {
   async ngOnInit() {
     const usuario = this.sesion.usuario();
     if (!usuario) return;
-    const perfil = await this.usuarios.obtener(usuario.uid);
-    this.nombre.set(perfil?.nombre ?? usuario.displayName ?? usuario.email?.split('@')[0] ?? '');
+    await this.usuarios.cargarNombre(usuario);
   }
 
   async cerrarSesion() {
