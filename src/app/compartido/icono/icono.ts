@@ -20,12 +20,14 @@ export type NombreIcono =
   | 'instagram'
   | 'linkedin'
   | 'mano-monedas'
+  | 'mas'
   | 'menu'
   | 'moneda'
   | 'persona'
   | 'personas'
   | 'alcancia'
-  | 'salir';
+  | 'salir'
+  | 'ubicacion';
 
 @Component({
   selector: 'app-icono',

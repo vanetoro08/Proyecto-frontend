@@ -1,0 +1,64 @@
+/* La tarjeta entera es un botón: se puede abrir con mouse o con teclado */
+.tarjeta {
+  width: 100%;
+  color: var(--color-cafe);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-cielo);
+    outline-offset: 3px;
+  }
+}
+
+.cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nombre {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.detalle {
+  font-size: 13px;
+  color: var(--color-texto);
+}
+
+/* .avatares y .avatar vienen de styles.css; aquí solo el borde café */
+.avatar {
+  border-color: var(--color-cafe);
+  border-width: 1px;
+}
+
+.avance {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+
+  & app-barra-alcancia {
+    flex: 1;
+  }
+}
+
+.porcentaje {
+  min-width: 52px;
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.texto {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}

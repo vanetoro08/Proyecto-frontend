@@ -1,0 +1,142 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+
+  .antetitulo {
+    color: var(--color-cafe);
+  }
+}
+
+.espacio-lugares {
+  min-height: 160px;
+  color: var(--color-texto);
+}
+
+/* Viajes a la izquierda e invitaciones a la derecha; en pantallas angostas, una debajo de otra */
+.columnas {
+  display: grid;
+  gap: 32px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.cabeza-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.titulo-bloque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pista {
+  font-size: 13px;
+  color: var(--color-texto);
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 6px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-naranja);
+  font-size: 14px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &.tiquetes {
+    gap: 20px;
+  }
+}
+
+/* Tarjetas grises que brillan mientras carga */
+.esqueleto {
+  display: block;
+  height: 120px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, var(--color-arena), var(--color-vainilla), var(--color-arena));
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+
+  &.alto {
+    height: 200px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.vacio {
+  gap: 8px;
+  padding: 28px 20px;
+
+  & app-icono {
+    width: 30px;
+    height: 30px;
+  }
+
+  & span {
+    max-width: 280px;
+    font-size: 14px;
+    color: var(--color-texto);
+  }
+
+  & .boton-principal {
+    margin-top: 8px;
+  }
+}
+
+.problema {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-ladrillo);
+  border-radius: 18px;
+  background: var(--color-durazno);
+}

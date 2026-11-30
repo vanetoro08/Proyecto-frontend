@@ -1,0 +1,22 @@
+<article class="tiquete" [attr.aria-label]="'Invitación de ' + invitacion().deNombre">
+  <div class="tiquete-arriba">
+    <p class="tipo">Pase de abordar · de {{ invitacion().deNombre }}</p>
+    <h3 class="destino">{{ invitacion().nombreViaje }}</h3>
+    <p class="lugar">{{ invitacion().lugar }}</p>
+  </div>
+
+  <div class="tiquete-abajo">
+    <p class="parte">
+      Tu parte: <strong>{{ invitacion().aportePorPersona | dinero: invitacion().moneda }}</strong>
+      · meta {{ invitacion().meta | dinero: invitacion().moneda }}
+    </p>
+    <div class="acciones">
+      <button type="button" class="boton-secundario" [disabled]="procesando()" (click)="rechazar.emit()">
+        Rechazar
+      </button>
+      <button type="button" class="boton-principal" [disabled]="procesando()" (click)="aceptar.emit()">
+        ¡Me apunto!
+      </button>
+    </div>
+  </div>
+</article>

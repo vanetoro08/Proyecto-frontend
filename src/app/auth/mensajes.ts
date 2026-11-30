@@ -11,6 +11,8 @@ const erroresFirebase: Record<string, string> = {
   'auth/cancelled-popup-request': 'Operación cancelada',
   'auth/popup-blocked': 'El navegador bloqueó la ventana de Google',
   'auth/account-exists-with-different-credential': 'Ya existe una cuenta con este correo usando otro método',
+  'permission-denied': 'No tienes permiso para hacer eso',
+  unavailable: 'No hay conexión. Revisa tu internet e inténtalo de nuevo',
 };
 
 export function mensajeDeError(error: unknown): string {
@@ -31,5 +33,10 @@ export function mensajeDeCampo(control: AbstractControl): string | null {
   if (control.hasError('minlength')) {
     return `Debe tener mínimo ${control.getError('minlength').requiredLength} caracteres`;
   }
+  if (control.hasError('maxlength')) {
+    return `Debe tener máximo ${control.getError('maxlength').requiredLength} caracteres`;
+  }
+  if (control.hasError('min')) return `El valor mínimo es ${control.getError('min').min}`;
+  if (control.hasError('max')) return `El valor máximo es ${control.getError('max').max}`;
   return null;
 }
