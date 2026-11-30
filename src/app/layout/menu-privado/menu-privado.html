@@ -1,0 +1,19 @@
+<nav class="menu" aria-label="Menú de la cuenta">
+  <ul class="opciones">
+    @for (opcion of opciones; track opcion.ruta) {
+      <li>
+        <a
+          [routerLink]="opcion.ruta"
+          routerLinkActive="activa"
+          ariaCurrentWhenActive="page"
+          class="opcion"
+        >
+          <app-icono [nombre]="opcion.icono" />
+          <span>{{ opcion.texto }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p class="nota">“Las cuentas claras conservan la amistad… y el paseo.”</p>
+</nav>
