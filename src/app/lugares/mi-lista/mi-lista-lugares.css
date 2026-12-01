@@ -1,0 +1,130 @@
+.columna {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 26px 20px 20px;
+  background: var(--color-cielo);
+}
+
+.titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pista {
+  font-size: 13px;
+}
+
+.lista {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* Mientras está vacía se ve como la zona para soltar */
+  &:empty {
+    border: 2px dashed var(--color-naranja);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-naranja) 10%, transparent);
+
+    &::before {
+      margin: auto;
+      font-weight: 800;
+      content: '¡Suéltalo aquí!';
+    }
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 14px;
+  background: var(--color-vainilla);
+}
+
+/* El asa: solo desde aquí se agarra la tarjeta, como en el taller */
+.asa {
+  font-size: 18px;
+  color: var(--color-texto);
+  cursor: grab;
+}
+
+.datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.distancia {
+  font-size: 12px;
+  color: var(--color-texto);
+}
+
+.planear {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--color-naranja);
+}
+
+.quitar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-cafe);
+  cursor: pointer;
+
+  & app-icono {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-cafe) 10%, transparent);
+  }
+}
+
+.papelera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px;
+  border: 1.5px dashed var(--color-ladrillo);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+
+  /* La tarjeta que cae aquí se borra; mientras pasa por encima no se muestra */
+  .item {
+    display: none;
+  }
+}
+
+/* Clases que pone SortableJS mientras se arrastra */
+.fantasma {
+  opacity: 0.4;
+}
+
+.elegida {
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-cafe) 30%, transparent);
+}

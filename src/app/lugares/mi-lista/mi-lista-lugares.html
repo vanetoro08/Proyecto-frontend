@@ -1,0 +1,25 @@
+<aside class="caja columna" aria-labelledby="titulo-mi-lista">
+  <span class="cinta" aria-hidden="true"></span>
+  <h2 id="titulo-mi-lista" class="titulo">Mi lista</h2>
+  <p class="pista">Arrastra aquí los lugares que te gusten o usa "Agregar a mi lista".</p>
+
+  <ul class="lista mi-lista" [appListaArrastrable]="opcionesLista" aria-label="Lugares guardados">
+    @for (lugar of miLista.lista(); track lugar.id) {
+      <li class="item" [attr.data-id]="lugar.id">
+        <span class="asa" aria-hidden="true" title="Arrastra para ordenar">⠿</span>
+        <span class="datos">
+          <strong>{{ lugar.nombre }}</strong>
+          <span class="distancia">a {{ textoDistancia(lugar.distanciaKm) }}</span>
+          <a class="planear" routerLink="/app/viajes/nuevo" [queryParams]="{ lugar: lugar.nombre }">Planear viaje aquí</a>
+        </span>
+        <button type="button" class="quitar" (click)="quitar(lugar)" [attr.aria-label]="'Quitar ' + lugar.nombre">
+          <app-icono nombre="equis" />
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="papelera" [appListaArrastrable]="opcionesPapelera" aria-label="Papelera: suelta aquí para quitar">
+    <span class="papelera-texto" aria-hidden="true">Papelera: suelta aquí para quitar</span>
+  </div>
+</aside>

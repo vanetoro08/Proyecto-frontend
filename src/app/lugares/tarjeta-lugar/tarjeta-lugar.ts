@@ -10,7 +10,10 @@ import { Lugar } from '../lugar';
 })
 export class TarjetaLugar {
   lugar = input.required<Lugar>();
+  // Si ya está en Mi lista, el botón lo dice y se apaga
+  enLista = input(false);
   verEnMapa = output<void>();
+  agregar = output<void>();
 
   protected readonly distancia = computed(() => textoDistancia(this.lugar().distanciaKm));
 }
