@@ -66,9 +66,14 @@ export class Resumen {
   protected readonly cargando = computed(
     () => this.viajes().estado === 'cargando' || this.prestamos().estado === 'cargando',
   );
-  protected readonly fallo = computed(
-    () => this.viajes().estado === 'error' || this.prestamos().estado === 'error',
-  );
+  // Motivo del primer error, o null si todo cargó
+  protected readonly fallo = computed(() => {
+    const viajes = this.viajes();
+    const prestamos = this.prestamos();
+    if (viajes.estado === 'error') return viajes.mensaje;
+    if (prestamos.estado === 'error') return prestamos.mensaje;
+    return null;
+  });
 
   private readonly listaViajes = computed(() => {
     const viajes = this.viajes();

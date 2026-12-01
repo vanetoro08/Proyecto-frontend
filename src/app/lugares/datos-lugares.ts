@@ -7,7 +7,7 @@ import { Lugar, Posicion } from './lugar';
 const WIKIPEDIA = 'https://es.wikipedia.org/w/api.php';
 const NOMINATIM = 'https://nominatim.openstreetmap.org/reverse';
 const RADIO_METROS = 10000; // lo máximo que deja buscar Wikipedia
-const MAXIMO_LUGARES = 12;
+const MAXIMO_LUGARES = 6; // los 6 más cercanos; más alargaban la página y Mi lista
 
 // Tipos de punto de Wikipedia que no son "lugares de interés" (países, departamentos...)
 const TIPOS_DESCARTADOS = ['country', 'adm1st', 'adm2nd', 'adm3rd', 'city'];

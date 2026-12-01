@@ -3,7 +3,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  height: 100%;
   padding: 26px 20px 20px;
   background: var(--color-cielo);
 }
@@ -21,16 +20,20 @@
 
 .lista {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 10px;
   min-height: 140px;
+  /* Con muchos lugares, la lista hace scroll por dentro en vez de crecer sin fin */
+  max-height: 420px;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 
   /* Mientras está vacía se ve como la zona para soltar */
   &:empty {
+    display: flex;
+    flex: 0 0 140px;
     border: 2px dashed var(--color-naranja);
     border-radius: 16px;
     background: color-mix(in srgb, var(--color-naranja) 10%, transparent);

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import Sortable from 'sortablejs';
 import { Avisos } from '../../compartido/avisos';
@@ -60,6 +60,9 @@ export class LugaresCercanos {
     nonNullable: true,
     validators: [Validators.required, Validators.minLength(3)],
   });
+  // (ngSubmit) solo funciona en un <form> con [formGroup]. Sin esto, el navegador
+  // enviaba el formulario a la manera antigua y recargaba la página.
+  protected readonly formularioBusqueda = new FormGroup({ busqueda: this.busqueda });
 
   // Lo último que se intentó, para que "Reintentar" haga lo mismo
   private ultimoIntento: () => Promise<void> = () => this.usarMiUbicacion();
@@ -70,6 +73,19 @@ export class LugaresCercanos {
     if (guardada) {
       this.desdeCookie.set(true);
       void this.cargarAlrededor(guardada.centro, guardada.sitio);
+    } else {
+      void this.usarSiYaDioPermiso();
+    }
+  }
+
+  // Si la persona ya dio el permiso antes (por ejemplo, fue a Préstamos y volvió),
+  // no se le vuelve a preguntar: se busca su ubicación de una vez.
+  private async usarSiYaDioPermiso() {
+    try {
+      const permiso = await navigator.permissions.query({ name: 'geolocation' });
+      if (permiso.state === 'granted') await this.usarMiUbicacion();
+    } catch {
+      // Algunos navegadores no tienen navigator.permissions: se queda la pregunta normal
     }
   }
 

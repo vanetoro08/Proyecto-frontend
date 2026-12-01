@@ -53,7 +53,7 @@
 
   <!-- El buscador está siempre, menos mientras se pide el permiso o se carga -->
   @if (paso() === 'buscar' || paso() === 'denegado' || paso() === 'listo' || paso() === 'error') {
-    <form class="buscador" (ngSubmit)="buscar()" role="search" novalidate>
+    <form class="buscador" [formGroup]="formularioBusqueda" (ngSubmit)="buscar()" role="search" novalidate>
       <label for="buscar-destino" class="solo-lector">Buscar otro destino</label>
       <input
         id="buscar-destino"

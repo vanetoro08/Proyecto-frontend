@@ -10,8 +10,8 @@
     <span class="esqueleto"></span>
     <span class="esqueleto"></span>
   </div>
-} @else if (fallo()) {
-  <p class="problema" role="alert">No pudimos traer tu resumen. Revisa tu conexión y recarga la página.</p>
+} @else if (fallo(); as motivo) {
+  <p class="problema" role="alert">No pudimos traer tu resumen. {{ motivo }}</p>
 } @else {
   <dl class="cifras">
     <div class="caja cifra vainilla">
