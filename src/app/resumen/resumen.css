@@ -1,0 +1,155 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  .antetitulo {
+    color: var(--color-cafe);
+  }
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.cifra {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+  border-radius: 22px;
+
+  & dt {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  & dd {
+    margin: 4px 0 0;
+    font-family: var(--fuente-titulos);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* Un color de la paleta para cada cifra */
+  &.vainilla {
+    background: var(--color-vainilla);
+  }
+  &.agua {
+    background: var(--color-agua);
+  }
+  &.durazno {
+    background: var(--color-durazno);
+  }
+  &.cielo {
+    background: var(--color-cielo);
+  }
+}
+
+.pie {
+  font-size: 13px;
+}
+
+.columnas {
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+
+  & .boton-principal,
+  & .boton-secundario {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+}
+
+.titulo-bloque {
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.viaje {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.lugar {
+  font-weight: 500;
+  color: var(--color-texto);
+}
+
+.detalle {
+  font-size: 14px;
+}
+
+.cuota {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 14px;
+  background: var(--color-agua);
+  font-size: 14px;
+
+  /* Lo que la persona tiene que pagar se marca en durazno */
+  &.debo {
+    background: var(--color-durazno);
+  }
+
+  & span {
+    flex: 1;
+  }
+
+  & app-icono {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.esqueleto {
+  display: block;
+  height: 110px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, var(--color-arena), var(--color-vainilla), var(--color-arena));
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.problema {
+  padding: 14px;
+  border: 1px solid var(--color-ladrillo);
+  border-radius: 14px;
+  background: var(--color-durazno);
+}
