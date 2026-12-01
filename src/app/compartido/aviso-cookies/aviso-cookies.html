@@ -1,0 +1,13 @@
+@if (consentimiento.decision() === null) {
+  <section class="aviso" aria-labelledby="titulo-cookies">
+    <h2 id="titulo-cookies" class="titulo">¿Te recordamos?</h2>
+    <p class="texto">
+      Usamos una cookie para recordar tu última ubicación por un día, así no tienes que buscarla cada vez que entras.
+      Si eliges solo las necesarias, guardamos únicamente esta decisión.
+    </p>
+    <div class="botones">
+      <button type="button" class="boton-secundario" (click)="consentimiento.decidir('necesarias')">Solo las necesarias</button>
+      <button type="button" class="boton-principal" (click)="consentimiento.decidir('todas')">Aceptar todas</button>
+    </div>
+  </section>
+}

@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Sesion } from '../../auth/sesion';
 import { Usuarios } from '../../auth/usuarios';
+import { AvisoCookies } from '../../compartido/aviso-cookies/aviso-cookies';
 import { Avisos } from '../../compartido/avisos';
 import { Icono } from '../../compartido/icono/icono';
 import { MenuPrivado } from '../menu-privado/menu-privado';
@@ -9,7 +10,7 @@ import { MenuPrivado } from '../menu-privado/menu-privado';
 // Marco de la parte privada: encabezado arriba, menú y la página que toque.
 // Las 4 páginas se pintan dentro de <router-outlet />.
 @Component({
-  imports: [RouterOutlet, RouterLink, Icono, MenuPrivado],
+  imports: [RouterOutlet, RouterLink, AvisoCookies, Icono, MenuPrivado],
   selector: 'app-layout-privado',
   styleUrl: './layout-privado.css',
   templateUrl: './layout-privado.html',

@@ -1,0 +1,37 @@
+.aviso {
+  position: fixed;
+  right: 16px;
+  bottom: 96px; /* encima de la barra del menú en celular */
+  left: 16px;
+  z-index: 40;
+  max-width: 460px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  background: var(--color-vainilla);
+  box-shadow: 3px 3px 0 var(--color-cafe);
+
+  @media (min-width: 900px) {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+  }
+}
+
+.titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.texto {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}

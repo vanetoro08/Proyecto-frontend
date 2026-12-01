@@ -11,6 +11,7 @@ import { ErrorUbicacion, Geolocalizacion } from '../geolocalizacion';
 import { Lugar, Posicion } from '../lugar';
 import { MapaLugares } from '../mapa-lugares/mapa-lugares';
 import { MiLista } from '../mi-lista';
+import { UbicacionRecordada } from '../ubicacion-recordada';
 import { TarjetaLugar } from '../tarjeta-lugar/tarjeta-lugar';
 
 // En qué paso va la sección
@@ -28,6 +29,7 @@ export class LugaresCercanos {
   private geolocalizacion = inject(Geolocalizacion);
   private datos = inject(DatosLugares);
   private avisos = inject(Avisos);
+  private recordada = inject(UbicacionRecordada);
   protected readonly miLista = inject(MiLista);
 
   // Las postales funcionan como el "banco" del taller: se copian (clone),
@@ -51,6 +53,8 @@ export class LugaresCercanos {
   protected readonly sitio = signal('');
   protected readonly lugares = signal<Lugar[]>([]);
   protected readonly enfocado = signal<Lugar | null>(null);
+  // true cuando los lugares salen de la ubicación guardada en la cookie
+  protected readonly desdeCookie = signal(false);
 
   protected readonly busqueda = new FormControl('', {
     nonNullable: true,
@@ -60,9 +64,19 @@ export class LugaresCercanos {
   // Lo último que se intentó, para que "Reintentar" haga lo mismo
   private ultimoIntento: () => Promise<void> = () => this.usarMiUbicacion();
 
+  constructor() {
+    // Si hay una ubicación guardada en la cookie, se usa sin volver a pedir permiso
+    const guardada = this.recordada.leer();
+    if (guardada) {
+      this.desdeCookie.set(true);
+      void this.cargarAlrededor(guardada.centro, guardada.sitio);
+    }
+  }
+
   // No se pide el permiso apenas abre la página: se pide cuando la persona toca el botón
   async usarMiUbicacion() {
     this.ultimoIntento = () => this.usarMiUbicacion();
+    this.desdeCookie.set(false);
     this.paso.set('ubicando');
     try {
       const posicion = await this.geolocalizacion.obtenerPosicion();
@@ -87,6 +101,7 @@ export class LugaresCercanos {
     }
     const texto = this.busqueda.value.trim();
     this.ultimoIntento = () => this.buscar();
+    this.desdeCookie.set(false);
     this.paso.set('cargando');
     try {
       const resultado = await firstValueFrom(this.datos.buscarSitio(texto));
@@ -125,6 +140,7 @@ export class LugaresCercanos {
       this.sitio.set(sitio);
       this.lugares.set(lugares);
       this.paso.set('listo');
+      this.recordada.guardar(centro, sitio);
     } catch {
       this.mostrarError('No cargaron los lugares. Puede ser tu conexión; inténtalo otra vez.');
     }
