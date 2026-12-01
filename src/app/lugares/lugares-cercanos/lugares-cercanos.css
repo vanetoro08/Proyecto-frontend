@@ -1,0 +1,110 @@
+.lugares {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: var(--color-agua);
+
+  @media (min-width: 640px) {
+    padding: 26px;
+  }
+}
+
+.cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.ubicacion {
+  background: var(--color-crema);
+
+  & app-icono {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 18px;
+  background: var(--color-crema);
+
+  &.problema {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-durazno);
+  }
+}
+
+.aviso-titulo {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.estado {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.buscador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .campo-privado {
+    flex: 1 1 240px;
+  }
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esqueleto {
+  height: 200px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, var(--color-arena), var(--color-vainilla), var(--color-arena));
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

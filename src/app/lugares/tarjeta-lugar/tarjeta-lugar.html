@@ -1,0 +1,16 @@
+<article class="postal">
+  <div class="foto">
+    @if (lugar().imagen; as imagen) {
+      <img [src]="imagen" alt="" loading="lazy" />
+    }
+    <span class="distancia">{{ distancia() }}</span>
+  </div>
+  <h3 class="nombre">{{ lugar().nombre }}</h3>
+  @if (lugar().descripcion) {
+    <p class="descripcion">{{ lugar().descripcion }}</p>
+  }
+  <div class="acciones">
+    <button type="button" class="enlace" (click)="verEnMapa.emit()">Ver en el mapa</button>
+    <a [href]="lugar().enlace" target="_blank" rel="noopener" class="enlace">Leer más</a>
+  </div>
+</article>
