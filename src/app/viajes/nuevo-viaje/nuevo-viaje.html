@@ -82,9 +82,7 @@
       @if (error('meta'); as mensaje) {
         <p id="error-meta" class="campo-error">{{ mensaje }}</p>
       }
-      <!-- Conversor de moneda: lo hace Nicolás en feature/conversor.
-           Su componente reemplaza este recuadro. -->
-      <div class="zona-punteada conversor">Conversor de moneda (lo hace Nicolás)</div>
+      <app-conversor-moneda [monto]="valores().meta ?? null" [monedaBase]="valores().moneda ?? 'COP'" />
     </div>
   </div>
 
