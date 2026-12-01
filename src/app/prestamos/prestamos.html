@@ -1,1 +1,143 @@
-<app-en-construccion titulo="Préstamos" encargado="Nicolás" />
+<div class="columnas">
+  <div class="principal">
+    <header>
+      <p class="antetitulo">Préstamos entre conocidos</p>
+      <h1 class="titulo-privado">Hoy por ti, <span class="marcador marcador-cielo">mañana por mí</span></h1>
+    </header>
+
+    <form [formGroup]="formulario" (ngSubmit)="publicar()" class="caja formulario" novalidate>
+      <p class="post-it nota" aria-hidden="true">Sin intereses, entre amigos</p>
+
+      <!-- Pedir o prestar: dos radios que se ven como interruptor -->
+      <fieldset class="interruptor">
+        <legend class="solo-lector">¿Qué quieres hacer?</legend>
+        <label [class.activo]="pedir()">
+          <input type="radio" formControlName="tipo" value="pedir" class="solo-lector" />
+          Quiero pedir
+        </label>
+        <label [class.activo]="!pedir()">
+          <input type="radio" formControlName="tipo" value="prestar" class="solo-lector" />
+          Quiero prestar
+        </label>
+      </fieldset>
+
+      <div class="campos">
+        <div class="campo">
+          <label for="monto-prestamo" class="etiqueta">{{ pedir() ? '¿Cuánto necesitas?' : '¿Cuánto puedes prestar?' }}</label>
+          <input
+            id="monto-prestamo"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            class="campo-privado"
+            formControlName="monto"
+            placeholder="500000"
+            [attr.aria-invalid]="!!error('monto')"
+            [attr.aria-describedby]="error('monto') ? 'error-monto-prestamo' : null"
+          />
+          @if (error('monto'); as mensaje) {
+            <p id="error-monto-prestamo" class="campo-error">{{ mensaje }}</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="motivo" class="etiqueta">Para qué</label>
+          <input
+            id="motivo"
+            type="text"
+            class="campo-privado"
+            formControlName="motivo"
+            placeholder="Completar mi aporte del viaje"
+            [attr.aria-invalid]="!!error('motivo')"
+            [attr.aria-describedby]="error('motivo') ? 'error-motivo' : null"
+          />
+          @if (error('motivo'); as mensaje) {
+            <p id="error-motivo" class="campo-error">{{ mensaje }}</p>
+          }
+        </div>
+
+        <fieldset class="campo">
+          <legend class="etiqueta">Número de cuotas</legend>
+          <div class="cuotas">
+            @for (numero of opcionesCuotas; track numero) {
+              <label class="opcion-cuota" [class.activa]="valores().cuotas === numero">
+                <input type="radio" formControlName="cuotas" [value]="numero" class="solo-lector" />
+                {{ numero }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="frecuencia" class="etiqueta">Cada cuánto se paga</label>
+          <select id="frecuencia" class="campo-privado" formControlName="frecuencia">
+            @for (frecuencia of frecuencias; track frecuencia.valor) {
+              <option [value]="frecuencia.valor">{{ frecuencia.texto }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="vista-previa">
+        <div>
+          <p class="pequeno">{{ pedir() ? 'Vas a devolver' : 'Te van a devolver' }}</p>
+          <p class="cuota">
+            @if (cuota(); as valor) {
+              {{ valores().cuotas }} {{ valores().cuotas === 1 ? 'cuota' : 'cuotas' }} de {{ valor | dinero }}
+            } @else {
+              Escribe el monto
+            }
+          </p>
+        </div>
+        <button type="submit" class="boton-principal" [disabled]="publicando()">
+          {{ publicando() ? 'Publicando…' : pedir() ? 'Publicar solicitud' : 'Publicar oferta' }}
+        </button>
+      </div>
+    </form>
+
+    <section aria-labelledby="titulo-gente">
+      <h2 id="titulo-gente" class="titulo-bloque">Lo que pide y ofrece tu gente</h2>
+      @let gente = deMiGente();
+      @if (gente.estado === 'cargando') {
+        <span class="esqueleto" role="status" aria-label="Cargando"></span>
+      } @else if (gente.estado === 'error') {
+        <p class="problema" role="alert">No pudimos traer las solicitudes. Recarga la página.</p>
+      } @else {
+        <ul class="lista">
+          @for (prestamo of gente.datos; track prestamo.id) {
+            <li>
+              <app-solicitud-prestamo [prestamo]="prestamo" [ocupado]="ocupado() === prestamo.id" (aceptar)="aceptar(prestamo)" />
+            </li>
+          } @empty {
+            <li class="zona-punteada vacio">
+              <strong>Nadie ha publicado por ahora</strong>
+              <span>Cuando alguien con quien compartes un viaje pida o ofrezca un préstamo, lo verás aquí.</span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+
+  <aside class="caja cuentas" aria-labelledby="titulo-cuentas">
+    <span class="cinta" aria-hidden="true"></span>
+    <h2 id="titulo-cuentas" class="titulo-bloque">Tus cuentas</h2>
+    @let mias = mios();
+    @if (mias.estado === 'cargando') {
+      <span class="esqueleto" role="status" aria-label="Cargando"></span>
+    } @else if (mias.estado === 'error') {
+      <p class="problema" role="alert">No pudimos traer tus cuentas.</p>
+    } @else {
+      @for (prestamo of cuentas(); track prestamo.id) {
+        <app-cuenta-prestamo
+          [prestamo]="prestamo"
+          [ocupado]="ocupado() === prestamo.id"
+          (pagar)="pagar(prestamo)"
+          (cancelar)="cancelar(prestamo)"
+        />
+      } @empty {
+        <p class="vacio-texto">No tienes préstamos ni deudas. ¡Cuentas claras!</p>
+      }
+    }
+  </aside>
+</div>
