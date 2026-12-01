@@ -101,7 +101,7 @@
       @if (gente.estado === 'cargando') {
         <span class="esqueleto" role="status" aria-label="Cargando"></span>
       } @else if (gente.estado === 'error') {
-        <p class="problema" role="alert">No pudimos traer las solicitudes. Recarga la página.</p>
+        <p class="problema" role="alert">No pudimos traer las solicitudes. {{ gente.mensaje }}</p>
       } @else {
         <ul class="lista">
           @for (prestamo of gente.datos; track prestamo.id) {
@@ -126,7 +126,7 @@
     @if (mias.estado === 'cargando') {
       <span class="esqueleto" role="status" aria-label="Cargando"></span>
     } @else if (mias.estado === 'error') {
-      <p class="problema" role="alert">No pudimos traer tus cuentas.</p>
+      <p class="problema" role="alert">No pudimos traer tus cuentas. {{ mias.mensaje }}</p>
     } @else {
       @for (prestamo of cuentas(); track prestamo.id) {
         <app-cuenta-prestamo

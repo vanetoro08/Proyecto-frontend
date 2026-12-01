@@ -39,7 +39,7 @@ export class DatosPrestamos {
       escucharColeccion<Prestamo>(query(this.prestamos, where('contraparteId', '==', uid))),
     ]).pipe(
       map(([publicados, aceptados]) =>
-        [...publicados, ...aceptados].sort((a, b) => b.creadoEn.toMillis() - a.creadoEn.toMillis()),
+        [...publicados, ...aceptados].sort((a, b) => (b.creadoEn?.toMillis() ?? 0) - (a.creadoEn?.toMillis() ?? 0)),
       ),
     );
   }
