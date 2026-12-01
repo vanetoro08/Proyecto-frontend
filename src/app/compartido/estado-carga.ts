@@ -1,8 +1,13 @@
 import { Observable, catchError, map, of, startWith } from 'rxjs';
+import { mensajeDeError } from '../auth/mensajes';
 
 // Estado de algo que se trae de Firestore: mientras llega, si llegó o si falló.
 // Así la plantilla puede mostrar el esqueleto, el error o los datos.
-export type Carga<T> = { estado: 'cargando' } | { estado: 'listo'; datos: T } | { estado: 'error' };
+// En el error va el motivo real (sin permiso, sin conexión...) para no adivinar.
+export type Carga<T> =
+  | { estado: 'cargando' }
+  | { estado: 'listo'; datos: T }
+  | { estado: 'error'; mensaje: string };
 
 export const CARGANDO = { estado: 'cargando' } as const;
 
@@ -15,7 +20,7 @@ export function conEstado<T>() {
       startWith<Carga<T>>(CARGANDO),
       catchError((error: unknown) => {
         console.error(error);
-        return of<Carga<T>>({ estado: 'error' });
+        return of<Carga<T>>({ estado: 'error', mensaje: mensajeDeError(error) });
       }),
     );
 }

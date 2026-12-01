@@ -38,7 +38,7 @@
     <label for="moneda" class="etiqueta">Moneda</label>
     <div class="control">
       <select id="moneda" class="campo-privado" formControlName="moneda">
-        @for (moneda of monedas; track moneda.codigo) {
+        @for (moneda of monedas(); track moneda.codigo) {
           <option [value]="moneda.codigo">{{ moneda.codigo }} · {{ moneda.nombre }}</option>
         }
       </select>

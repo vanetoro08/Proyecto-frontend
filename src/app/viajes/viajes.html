@@ -29,7 +29,7 @@
       </div>
     } @else if (listaViajes.estado === 'error') {
       <div class="problema" role="alert">
-        <p>No pudimos traer tus viajes. Revisa tu conexión.</p>
+        <p>No pudimos traer tus viajes. {{ listaViajes.mensaje }}</p>
         <button type="button" class="boton-secundario" (click)="reintentar()">Reintentar</button>
       </div>
     } @else {
@@ -67,7 +67,7 @@
       </div>
     } @else if (listaInvitaciones.estado === 'error') {
       <div class="problema" role="alert">
-        <p>No pudimos traer tus invitaciones.</p>
+        <p>No pudimos traer tus invitaciones. {{ listaInvitaciones.mensaje }}</p>
         <button type="button" class="boton-secundario" (click)="reintentar()">Reintentar</button>
       </div>
     } @else {

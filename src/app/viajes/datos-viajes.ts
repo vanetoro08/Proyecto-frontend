@@ -49,7 +49,7 @@ export class DatosViajes {
   misViajes$(): Observable<Viaje[]> {
     const consulta = query(this.viajes, where('participantes', 'array-contains', this.usuario().uid));
     return escuchar<Viaje>(consulta).pipe(
-      map((viajes) => viajes.sort((a, b) => b.creadoEn.toMillis() - a.creadoEn.toMillis())),
+      map((viajes) => viajes.sort((a, b) => (b.creadoEn?.toMillis() ?? 0) - (a.creadoEn?.toMillis() ?? 0))),
     );
   }
 

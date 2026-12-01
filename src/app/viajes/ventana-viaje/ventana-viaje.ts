@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { AbstractControl, FormControl, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { distinctUntilChanged, map, switchMap } from 'rxjs';
 import { Sesion } from '../../auth/sesion';
@@ -117,9 +117,18 @@ export class VentanaViaje {
   protected readonly monto = new FormControl<number | null>(null, [
     Validators.required,
     Validators.min(1),
-    (control: AbstractControl): ValidationErrors | null =>
-      control.value > this.falta() ? { superaMeta: true } : null,
+    // El FormControl ejecuta sus validadores apenas se crea, cuando el input "viaje"
+    // todavía no ha llegado. Por eso primero se revisa que haya un monto escrito:
+    // así this.falta() (que lee el viaje) solo se usa cuando ya existe.
+    (control: AbstractControl): ValidationErrors | null => {
+      if (control.value === null) return null;
+      return control.value > this.falta() ? { superaMeta: true } : null;
+    },
   ]);
+
+  // El <form> necesita un FormGroup para que (ngSubmit) funcione;
+  // sin él, Enter recargaba toda la página en vez de aportar
+  protected readonly formulario = new FormGroup({ monto: this.monto });
 
   protected readonly enviando = signal(false);
 

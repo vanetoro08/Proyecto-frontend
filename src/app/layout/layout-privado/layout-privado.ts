@@ -1,5 +1,6 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Inactividad } from '../../auth/inactividad';
 import { Sesion } from '../../auth/sesion';
 import { Usuarios } from '../../auth/usuarios';
 import { AvisoCookies } from '../../compartido/aviso-cookies/aviso-cookies';
@@ -20,6 +21,11 @@ export class LayoutPrivado implements OnInit {
   private usuarios = inject(Usuarios);
   private avisos = inject(Avisos);
   private router = inject(Router);
+
+  constructor() {
+    // Mientras se esté en la parte privada, se vigila la inactividad
+    inject(Inactividad).vigilar(inject(DestroyRef));
+  }
 
   // Viene de Usuarios para que cambie apenas se edita en Mi perfil
   protected readonly nombre = this.usuarios.nombreActual;

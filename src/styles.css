@@ -424,6 +424,39 @@ a {
   }
 }
 
+/* Aviso del login cuando ya hay una sesión abierta en la pestaña */
+.sesion-abierta {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-arena);
+  border-radius: 16px;
+  background: var(--color-vainilla);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+
+  .boton-cuenta {
+    width: auto;
+    padding: 0 22px;
+  }
+}
+
+.sesion-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.cambiar-cuenta {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-cafe);
+  text-decoration: underline;
+}
+
 /* =========================================================
    7. Parte privada (después de iniciar sesión)
    Piezas del mockup "con estilo (suave)" que usan Viajes,

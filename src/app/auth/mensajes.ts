@@ -11,8 +11,11 @@ const erroresFirebase: Record<string, string> = {
   'auth/cancelled-popup-request': 'Operación cancelada',
   'auth/popup-blocked': 'El navegador bloqueó la ventana de Google',
   'auth/account-exists-with-different-credential': 'Ya existe una cuenta con este correo usando otro método',
-  'permission-denied': 'No tienes permiso para hacer eso',
+  // Errores de Firestore
+  'permission-denied': 'Firestore no dio permiso. Revisa que las reglas de firestore.rules estén publicadas en Firebase',
   unavailable: 'No hay conexión. Revisa tu internet e inténtalo de nuevo',
+  'failed-precondition': 'Firestore necesita un índice para esta consulta. Abre la consola del navegador y sigue el enlace del error',
+  unauthenticated: 'Tu sesión se cerró. Vuelve a iniciar sesión',
 };
 
 export function mensajeDeError(error: unknown): string {

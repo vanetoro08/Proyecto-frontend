@@ -4,6 +4,8 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Sesion } from '../../auth/sesion';
 import { ConversorMoneda } from '../../conversor/conversor-moneda';
+import { DatosMonedas } from '../../conversor/datos-monedas';
+import { conEstado } from '../../compartido/estado-carga';
 import { mensajeDeCampo, mensajeDeError } from '../../auth/mensajes';
 import { Avisos } from '../../compartido/avisos';
 import { normalizarCorreo } from '../../compartido/formato';
@@ -11,13 +13,19 @@ import { Icono } from '../../compartido/icono/icono';
 import { DatosViajes } from '../datos-viajes';
 import { aporteDentroDeMeta } from './validadores';
 
-// Monedas que se pueden escoger para la meta
-const MONEDAS = [
-  { codigo: 'COP', nombre: 'Peso colombiano' },
-  { codigo: 'USD', nombre: 'Dólar estadounidense' },
-  { codigo: 'EUR', nombre: 'Euro' },
-  { codigo: 'MXN', nombre: 'Peso mexicano' },
-] as const;
+// Si la API de monedas no responde, al menos se puede escoger entre estas
+const MONEDAS_BASICAS = ['COP', 'USD', 'EUR', 'MXN'];
+
+// Nombre de la moneda en español: "COP" -> "peso colombiano".
+// Si el código no es válido, Intl lanza un error; en ese caso se deja el código tal cual
+const nombresEnEspanol = new Intl.DisplayNames('es', { type: 'currency' });
+function nombreMoneda(codigo: string): string {
+  try {
+    return nombresEnEspanol.of(codigo) ?? codigo;
+  } catch {
+    return codigo;
+  }
+}
 
 // Adornos que pone "Decóralo" alrededor del nombre, uno distinto por clic
 const ADORNOS = ['✦', '★', '♡', '~'];
@@ -40,7 +48,14 @@ export class NuevoViaje {
   private router = inject(Router);
   private ruta = inject(ActivatedRoute);
 
-  protected readonly monedas = MONEDAS;
+  // Todas las monedas de la API Frankfurter (la misma lista del conversor)
+  private readonly listaMonedas = toSignal(inject(DatosMonedas).monedas$().pipe(conEstado()));
+
+  protected readonly monedas = computed(() => {
+    const lista = this.listaMonedas();
+    const codigos = lista?.estado === 'listo' ? lista.datos.map((m) => m.iso_code) : MONEDAS_BASICAS;
+    return codigos.map((codigo) => ({ codigo, nombre: nombreMoneda(codigo) }));
+  });
 
   protected readonly formulario = this.fb.group(
     {

@@ -39,8 +39,9 @@ export class Sesion {
     const credenciales = await createUserWithEmailAndPassword(auth, email, password);
     // Crear perfil en Firestore
     await this.usuarios.crearPerfil(credenciales.user.uid, email, nombre);
-    // Envío de correo de verificación
-    await sendEmailVerification(credenciales.user);
+    // Envío de correo de verificación. El enlace trae de vuelta a /login?verificado=1,
+    // y solo en ese caso el login entra solo a la parte privada
+    await sendEmailVerification(credenciales.user, { url: `${location.origin}/login?verificado=1` });
   }
 
   async iniciarSesion(email: string, password: string): Promise<void> {
