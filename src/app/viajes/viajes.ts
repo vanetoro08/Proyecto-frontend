@@ -7,6 +7,7 @@ import { Avisos } from '../compartido/avisos';
 import { CARGANDO, Carga, conEstado } from '../compartido/estado-carga';
 import { Icono } from '../compartido/icono/icono';
 import { Invitacion, Viaje } from '../compartido/modelos';
+import { LugaresCercanos } from '../lugares/lugares-cercanos/lugares-cercanos';
 import { DatosViajes } from './datos-viajes';
 import { TarjetaViaje } from './tarjeta-viaje/tarjeta-viaje';
 import { TiqueteInvitacion } from './tiquete-invitacion/tiquete-invitacion';
@@ -14,7 +15,7 @@ import { VentanaViaje } from './ventana-viaje/ventana-viaje';
 
 // Página /app/viajes: los viajes en los que está la persona y sus invitaciones
 @Component({
-  imports: [RouterLink, Icono, TarjetaViaje, TiqueteInvitacion, VentanaViaje],
+  imports: [RouterLink, Icono, LugaresCercanos, TarjetaViaje, TiqueteInvitacion, VentanaViaje],
   selector: 'app-viajes',
   styleUrl: './viajes.css',
   templateUrl: './viajes.html',
