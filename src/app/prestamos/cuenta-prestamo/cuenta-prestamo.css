@@ -1,0 +1,66 @@
+.cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 18px;
+  background: var(--color-crema);
+
+  &.me-deben {
+    background: var(--color-agua);
+    rotate: -0.6deg;
+  }
+
+  &.esperando {
+    border-style: dashed;
+  }
+
+  &.cerrado {
+    opacity: 0.7;
+  }
+
+  & button {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+}
+
+.etiqueta {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cifra {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.detalle {
+  font-size: 13px;
+}
+
+/* Barra de cuotas: un pedacito por cuota */
+.cuotas {
+  display: flex;
+  gap: 6px;
+}
+
+.segmento {
+  flex: 1;
+  height: 12px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+
+  &.pagada {
+    background: var(--color-naranja);
+
+    .me-deben & {
+      background: var(--color-cafe);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<article class="tarjeta solicitud">
+  <span class="avatar-grande" aria-hidden="true">{{ iniciales() }}</span>
+  <div class="texto">
+    <p class="quien">
+      @if (prestamo().tipo === 'pedir') {
+        {{ prestamo().autorNombre }} necesita <span class="marcador">{{ prestamo().monto | dinero }}</span>
+      } @else {
+        {{ prestamo().autorNombre }} ofrece <span class="marcador marcador-cielo">hasta {{ prestamo().monto | dinero }}</span>
+      }
+    </p>
+    <p class="detalle">
+      {{ prestamo().cuotas }} {{ prestamo().cuotas === 1 ? 'cuota' : 'cuotas' }} de {{ cuota() | dinero }}, {{ frecuencia() }}
+      @if (prestamo().motivo) {
+        · {{ prestamo().motivo }}
+      }
+    </p>
+  </div>
+  <button
+    type="button"
+    [class]="prestamo().tipo === 'pedir' ? 'boton-principal' : 'boton-secundario'"
+    [disabled]="ocupado()"
+    (click)="aceptar.emit()"
+  >
+    {{ prestamo().tipo === 'pedir' ? 'Prestarle' : 'Pedirle prestado' }}
+  </button>
+</article>

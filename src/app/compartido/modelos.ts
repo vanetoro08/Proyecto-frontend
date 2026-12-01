@@ -74,4 +74,5 @@ export interface Prestamo {
   frecuencia: FrecuenciaPago;
   estado: EstadoPrestamo;
   creadoEn: Timestamp;
+  aceptadoEn: Timestamp | null; // desde aquí se cuentan las fechas de las cuotas
 }

@@ -1,0 +1,37 @@
+<article class="cuenta" [class]="tipo()">
+  <p class="etiqueta">{{ titulo() }}</p>
+
+  @switch (tipo()) {
+    @case ('esperando') {
+      <p class="cifra">{{ prestamo().monto | dinero }}</p>
+      <p class="detalle">{{ prestamo().cuotas }} cuotas · {{ prestamo().motivo }}</p>
+      <button type="button" class="boton-secundario" [disabled]="ocupado()" (click)="cancelar.emit()">Cancelar</button>
+    }
+    @case ('cerrado') {
+      <p class="detalle">{{ prestamo().monto | dinero }} · {{ prestamo().motivo }}</p>
+    }
+    @default {
+      <p class="cifra">{{ saldo() | dinero }}</p>
+      <div
+        class="cuotas"
+        role="img"
+        [attr.aria-label]="prestamo().cuotasPagadas + ' de ' + prestamo().cuotas + ' cuotas pagadas'"
+      >
+        @for (pagada of segmentos(); track $index) {
+          <span class="segmento" [class.pagada]="pagada"></span>
+        }
+      </div>
+      <p class="detalle">
+        Cuota {{ prestamo().cuotasPagadas + 1 }} de {{ prestamo().cuotas }}
+        @if (proxima()) {
+          · el {{ proxima() }}
+        }
+      </p>
+      @if (tipo() === 'debo') {
+        <button type="button" class="boton-principal" [disabled]="ocupado()" (click)="pagar.emit()">
+          Pagar cuota de {{ cuota() | dinero }}
+        </button>
+      }
+    }
+  }
+</article>
