@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Sesion } from '../../auth/sesion';
+import { ConversorMoneda } from '../../conversor/conversor-moneda';
 import { mensajeDeCampo, mensajeDeError } from '../../auth/mensajes';
 import { Avisos } from '../../compartido/avisos';
 import { normalizarCorreo } from '../../compartido/formato';
@@ -26,7 +27,7 @@ const FORMA_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Página /app/viajes/nuevo: formulario para armar la vaquita
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Icono],
+  imports: [ReactiveFormsModule, RouterLink, ConversorMoneda, Icono],
   selector: 'app-nuevo-viaje',
   styleUrl: './nuevo-viaje.css',
   templateUrl: './nuevo-viaje.html',
@@ -67,7 +68,8 @@ export class NuevoViaje {
   private adorno = 0;
 
   // Los valores del formulario como signal, para calcular con computed
-  private readonly valores = toSignal(this.formulario.valueChanges, {
+  // y pasarle el monto y la moneda al conversor
+  protected readonly valores = toSignal(this.formulario.valueChanges, {
     initialValue: this.formulario.getRawValue(),
   });
 

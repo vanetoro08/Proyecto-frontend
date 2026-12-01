@@ -1,0 +1,43 @@
+.conversor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.moneda {
+  width: auto;
+  min-width: 96px;
+}
+
+.convertir {
+  background: var(--color-agua);
+}
+
+.resultado {
+  font-size: 15px;
+
+  & strong {
+    font-family: var(--fuente-titulos);
+    font-size: 20px;
+  }
+}
+
+.tasa {
+  font-size: 12px;
+  color: var(--color-texto);
+}
+
+.problema {
+  padding: 10px 14px;
+  border: 1px solid var(--color-ladrillo);
+  border-radius: 14px;
+  background: var(--color-durazno);
+  font-size: 13px;
+}

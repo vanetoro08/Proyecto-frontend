@@ -117,12 +117,6 @@
   font-weight: 700;
 }
 
-.conversor {
-  min-height: 56px;
-  font-size: 13px;
-  color: var(--color-texto);
-}
-
 .agregar {
   display: flex;
   align-items: center;

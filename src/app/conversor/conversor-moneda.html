@@ -1,0 +1,54 @@
+<div class="conversor" role="group" aria-label="Convertir el monto a otra moneda">
+  @let lista = monedas();
+  @if (lista.estado === 'error') {
+    <p class="problema" role="alert">No se pudieron cargar las monedas. Recarga la página para intentarlo de nuevo.</p>
+  } @else {
+    <div class="fila">
+      <label class="solo-lector" for="convertir-de">Convertir de</label>
+      <select id="convertir-de" class="campo-privado moneda" [disabled]="lista.estado === 'cargando'" (change)="elegirDe($event)">
+        @if (lista.estado === 'listo') {
+          @for (moneda of lista.datos; track moneda.iso_code) {
+            <option [value]="moneda.iso_code" [selected]="moneda.iso_code === de()">{{ moneda.iso_code }}</option>
+          }
+        } @else {
+          <option>Cargando…</option>
+        }
+      </select>
+
+      <span aria-hidden="true">a</span>
+
+      <label class="solo-lector" for="convertir-a">Convertir a</label>
+      <select id="convertir-a" class="campo-privado moneda" [disabled]="lista.estado === 'cargando'" (change)="elegirA($event)">
+        @if (lista.estado === 'listo') {
+          @for (moneda of lista.datos; track moneda.iso_code) {
+            <option [value]="moneda.iso_code" [selected]="moneda.iso_code === a()">{{ moneda.iso_code }}</option>
+          }
+        } @else {
+          <option>Cargando…</option>
+        }
+      </select>
+
+      <button
+        type="button"
+        class="boton-secundario convertir"
+        [disabled]="lista.estado === 'cargando' || convirtiendo()"
+        (click)="convertir()"
+      >
+        {{ convirtiendo() ? 'Convirtiendo…' : 'Convertir' }}
+      </button>
+    </div>
+  }
+
+  <!-- aria-live hace que el lector de pantalla lea el resultado cuando aparece -->
+  <div aria-live="polite">
+    @if (resultado(); as conversion) {
+      <p class="resultado">
+        ≈ <strong>{{ conversion.valor | dinero: a() }}</strong>
+        <span class="tasa">(1 {{ de() }} = {{ conversion.tasa }} {{ a() }})</span>
+      </p>
+    }
+    @if (error()) {
+      <p class="problema">{{ error() }}</p>
+    }
+  </div>
+</div>
