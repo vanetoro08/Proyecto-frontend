@@ -1,1 +1,72 @@
-<app-en-construccion titulo="Resumen" encargado="Nicolás" />
+<header>
+  <p class="antetitulo">Resumen</p>
+  <h1 class="titulo-privado">Así van tus <span class="marcador">cuentas</span></h1>
+</header>
+
+@if (cargando()) {
+  <div class="cifras" role="status" aria-label="Cargando el resumen">
+    <span class="esqueleto"></span>
+    <span class="esqueleto"></span>
+    <span class="esqueleto"></span>
+    <span class="esqueleto"></span>
+  </div>
+} @else if (fallo()) {
+  <p class="problema" role="alert">No pudimos traer tu resumen. Revisa tu conexión y recarga la página.</p>
+} @else {
+  <dl class="cifras">
+    <div class="caja cifra vainilla">
+      <dt>Has aportado</dt>
+      <dd>{{ totalAportado() | dinero }}</dd>
+      <span class="pie">en {{ totalViajes() }} {{ totalViajes() === 1 ? 'viaje' : 'viajes' }}</span>
+    </div>
+    <div class="caja cifra agua">
+      <dt>Metas cumplidas</dt>
+      <dd>{{ metasCumplidas() }}</dd>
+      <span class="pie">de {{ totalViajes() }}</span>
+    </div>
+    <div class="caja cifra durazno">
+      <dt>Debes</dt>
+      <dd>{{ debo() | dinero }}</dd>
+      <span class="pie">en préstamos activos</span>
+    </div>
+    <div class="caja cifra cielo">
+      <dt>Te deben</dt>
+      <dd>{{ meDeben() | dinero }}</dd>
+      <span class="pie">en préstamos activos</span>
+    </div>
+  </dl>
+
+  <div class="columnas">
+    <section class="caja bloque" aria-labelledby="titulo-cerca">
+      <h2 id="titulo-cerca" class="titulo-bloque">El que va más avanzado</h2>
+      @if (masCerca(); as cerca) {
+        <p class="viaje">{{ cerca.viaje.nombre }} <span class="lugar">· {{ cerca.viaje.lugar }}</span></p>
+        <app-barra-alcancia [porcentaje]="cerca.avance" [etiqueta]="'Avance de ' + cerca.viaje.nombre" />
+        <p class="detalle">
+          Llevan {{ cerca.viaje.recaudado | dinero: cerca.viaje.moneda }} de {{ cerca.viaje.meta | dinero: cerca.viaje.moneda }}
+          ({{ cerca.avance }}%)
+        </p>
+        <a routerLink="/app/viajes" class="boton-secundario">Ver mis viajes</a>
+      } @else {
+        <p class="detalle">No tienes viajes pendientes. ¿Planeamos uno?</p>
+        <a routerLink="/app/viajes/nuevo" class="boton-principal">
+          <app-icono nombre="mas" />
+          Nuevo viaje
+        </a>
+      }
+    </section>
+
+    <section class="caja bloque" aria-labelledby="titulo-viene">
+      <h2 id="titulo-viene" class="titulo-bloque">Lo que viene</h2>
+      @for (cuota of proximas(); track cuota.id) {
+        <p class="cuota" [class.debo]="cuota.debo">
+          <app-icono nombre="calendario" />
+          <span>{{ cuota.texto }}</span>
+          <strong>{{ cuota.valor | dinero }}</strong>
+        </p>
+      } @empty {
+        <p class="detalle">No tienes cuotas pendientes. ¡Cuentas claras!</p>
+      }
+    </section>
+  </div>
+}
