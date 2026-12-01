@@ -1,11 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
+import Sortable from 'sortablejs';
+import { Avisos } from '../../compartido/avisos';
 import { Icono } from '../../compartido/icono/icono';
+import { ListaArrastrable } from '../../compartido/lista-arrastrable';
 import { DatosLugares } from '../datos-lugares';
 import { ErrorUbicacion, Geolocalizacion } from '../geolocalizacion';
 import { Lugar, Posicion } from '../lugar';
 import { MapaLugares } from '../mapa-lugares/mapa-lugares';
+import { MiLista } from '../mi-lista';
 import { TarjetaLugar } from '../tarjeta-lugar/tarjeta-lugar';
 
 // En qué paso va la sección
@@ -14,7 +19,7 @@ type Paso = 'pidiendo' | 'buscar' | 'ubicando' | 'cargando' | 'listo' | 'denegad
 // Sección "Lugares cerca de ti" de la página de Viajes.
 // Toma la latitud y longitud de la persona y recomienda lugares de interés cercanos.
 @Component({
-  imports: [ReactiveFormsModule, Icono, MapaLugares, TarjetaLugar],
+  imports: [ReactiveFormsModule, JsonPipe, Icono, ListaArrastrable, MapaLugares, TarjetaLugar],
   selector: 'app-lugares-cercanos',
   styleUrl: './lugares-cercanos.css',
   templateUrl: './lugares-cercanos.html',
@@ -22,6 +27,23 @@ type Paso = 'pidiendo' | 'buscar' | 'ubicando' | 'cargando' | 'listo' | 'denegad
 export class LugaresCercanos {
   private geolocalizacion = inject(Geolocalizacion);
   private datos = inject(DatosLugares);
+  private avisos = inject(Avisos);
+  protected readonly miLista = inject(MiLista);
+
+  // Las postales funcionan como el "banco" del taller: se copian (clone),
+  // no reciben nada (put: false) y no se reordenan (sort: false)
+  protected readonly opcionesPostales: Sortable.Options = {
+    group: { name: 'lugares', pull: 'clone', put: false },
+    sort: false,
+    animation: 200,
+    ghostClass: 'fantasma',
+    // Si la postal cayó en otra lista, la original vuelve a su sitio en lugar de la copia
+    onEnd: (evento) => {
+      if (evento.to !== evento.from && evento.clone.parentNode) {
+        evento.clone.replaceWith(evento.item);
+      }
+    },
+  };
 
   protected readonly paso = signal<Paso>('pidiendo');
   protected readonly mensajeError = signal('');
@@ -84,6 +106,10 @@ export class LugaresCercanos {
 
   protected enfocar(lugar: Lugar) {
     this.enfocado.set(lugar);
+  }
+
+  protected agregar(lugar: Lugar) {
+    if (this.miLista.agregar(lugar)) this.avisos.mostrar(`${lugar.nombre} quedó en tu lista`);
   }
 
   // Trae el nombre del sitio y los lugares cercanos a la vez

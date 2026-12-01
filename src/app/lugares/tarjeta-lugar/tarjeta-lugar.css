@@ -1,5 +1,6 @@
 .postal {
   height: 100%;
+  cursor: grab;
   padding: 10px 10px 14px;
   border: 1px solid var(--color-cafe);
   border-radius: 18px;
@@ -66,4 +67,24 @@
   text-decoration-color: var(--color-naranja);
   text-decoration-thickness: 2px;
   cursor: pointer;
+}
+
+/* Alternativa al arrastre: sirve con teclado y en celular */
+.agregar {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 10px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+
+  &.en-lista {
+    background: var(--color-agua);
+    cursor: default;
+  }
 }

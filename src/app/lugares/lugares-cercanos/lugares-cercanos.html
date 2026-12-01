@@ -69,9 +69,18 @@
     }
 
     @if (lugares().length > 0) {
-      <ul class="rejilla">
+      <p class="pista">Arrastra las postales a Mi lista.</p>
+      <ul class="rejilla" [appListaArrastrable]="opcionesPostales">
         @for (lugar of lugares(); track lugar.id) {
-          <li><app-tarjeta-lugar [lugar]="lugar" (verEnMapa)="enfocar(lugar)" /></li>
+          <!-- data-lugar lleva los datos del lugar, como data-horas en el taller -->
+          <li [attr.data-lugar]="lugar | json">
+            <app-tarjeta-lugar
+              [lugar]="lugar"
+              [enLista]="miLista.tiene(lugar.id)"
+              (verEnMapa)="enfocar(lugar)"
+              (agregar)="agregar(lugar)"
+            />
+          </li>
         }
       </ul>
     } @else {

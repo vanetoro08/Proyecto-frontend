@@ -16,9 +16,14 @@
   }
 }
 
-.espacio-lugares {
-  min-height: 160px;
-  color: var(--color-texto);
+.lugares-y-lista {
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+    align-items: stretch;
+  }
 }
 
 /* Viajes a la izquierda e invitaciones a la derecha; en pantallas angostas, una debajo de otra */

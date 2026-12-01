@@ -108,3 +108,13 @@
     background-position: -200% 0;
   }
 }
+
+.pista {
+  margin-bottom: -6px;
+  font-size: 13px;
+}
+
+/* Clase que pone SortableJS en el hueco mientras se arrastra */
+.fantasma {
+  opacity: 0.4;
+}

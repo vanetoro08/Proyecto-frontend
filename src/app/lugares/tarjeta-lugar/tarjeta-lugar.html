@@ -9,6 +9,9 @@
   @if (lugar().descripcion) {
     <p class="descripcion">{{ lugar().descripcion }}</p>
   }
+  <button type="button" class="agregar" [class.en-lista]="enLista()" [disabled]="enLista()" (click)="agregar.emit()">
+    {{ enLista() ? 'En tu lista' : '+ Agregar a mi lista' }}
+  </button>
   <div class="acciones">
     <button type="button" class="enlace" (click)="verEnMapa.emit()">Ver en el mapa</button>
     <a [href]="lugar().enlace" target="_blank" rel="noopener" class="enlace">Leer más</a>
