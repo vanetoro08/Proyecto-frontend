@@ -8,6 +8,13 @@ const API = 'https://api.frankfurter.dev/v2';
 export interface Moneda {
   iso_code: string;
   name: string;
+  type?: string; // la v2 también trae criptomonedas ("crypto")
+}
+
+// Solo monedas normales: código de 3 letras (COP, USD...) y que no sean cripto.
+// Códigos como "AAVE" hacen fallar a Intl, que solo acepta códigos ISO de 3 letras.
+function esMonedaNormal(moneda: Moneda): boolean {
+  return moneda.type !== 'crypto' && /^[A-Z]{3}$/.test(moneda.iso_code);
 }
 
 interface RespuestaTasa {
@@ -22,7 +29,7 @@ export class DatosMonedas {
 
   // shareReplay guarda la respuesta: la lista de monedas se pide una sola vez
   private readonly monedas = this.http.get<Moneda[]>(`${API}/currencies`).pipe(
-    map((monedas) => [...monedas].sort((a, b) => a.iso_code.localeCompare(b.iso_code))),
+    map((monedas) => monedas.filter(esMonedaNormal).sort((a, b) => a.iso_code.localeCompare(b.iso_code))),
     shareReplay(1),
   );
 

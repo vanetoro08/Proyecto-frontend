@@ -2,6 +2,9 @@
 .ventana {
   width: min(620px, calc(100% - 32px));
   max-height: calc(100% - 48px);
+  /* El navegador centra el <dialog> con margin: auto, pero el reset de styles.css
+     pone margin: 0 a todo. Sin esta línea la ventana queda pegada arriba a la izquierda */
+  margin: auto;
   padding: 0;
   overflow: visible;
   border: 1px solid var(--color-cafe);

@@ -1,6 +1,6 @@
 <dialog #dialogo class="ventana" aria-labelledby="titulo-ventana" (close)="cerrar.emit()" (click)="alHacerClic($event)">
   <div class="contenido">
-    @if (!completa()) {
+    @if (avance() > 0 && !completa()) {
       <p class="post-it nota" aria-hidden="true">¡Ya llevan el {{ avance() }}%!</p>
     }
 
@@ -71,7 +71,7 @@
         Juntaron todo. ¡Ya pueden viajar!
       </p>
     } @else {
-      <form class="caja aportar" (ngSubmit)="aportar()" novalidate>
+      <form class="caja aportar" [formGroup]="formulario" (ngSubmit)="aportar()" novalidate>
         <label for="monto-aporte" class="etiqueta">¿Cuánto le echas a la vaquita?</label>
         @if (meFalta() > 0) {
           <p id="ayuda-monto" class="ayuda">Te faltan {{ meFalta() | dinero: viaje().moneda }} para completar tu parte</p>

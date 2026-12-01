@@ -1,6 +1,6 @@
-import { Component, OnInit,inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Avisos } from '../../compartido/avisos';
 import { Icono } from '../../compartido/icono/icono';
 import { BotonGoogle } from '../boton-google/boton-google';
@@ -18,6 +18,10 @@ export class Login implements OnInit{
   private sesion = inject(Sesion);
   private avisos = inject(Avisos);
   private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
+
+  // Correo de quien ya tiene una sesión abierta en esta pestaña, o null
+  protected readonly sesionAbierta = computed(() => this.sesion.usuario()?.email ?? null);
   
   // true mientras Firebase responde, para no enviar dos veces
   enviando = signal(false);
@@ -59,10 +63,22 @@ export class Login implements OnInit{
     }
   }
 
+  // Solo entra directo cuando la persona viene del enlace de verificación del correo.
+  // Si ya había una sesión abierta, se le muestra el aviso para que decida.
   async ngOnInit() {
-    if (await this.sesion.yaVerifico()) {
+    const vieneDelCorreo = this.ruta.snapshot.queryParamMap.has('verificado');
+    if (vieneDelCorreo && (await this.sesion.yaVerifico())) {
       this.avisos.mostrar('Correo verificado. ¡Bienvenido!');
       await this.router.navigate(['/app']);
     }
+  }
+
+  protected async continuar() {
+    await this.router.navigate(['/app']);
+  }
+
+  protected async usarOtraCuenta() {
+    await this.sesion.cerrarSesion();
+    this.formulario.reset();
   }
 }

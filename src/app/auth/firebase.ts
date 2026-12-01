@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { browserPopupRedirectResolver, browserSessionPersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 // Configuración del proyecto de Vaquita viajera en Firebase
@@ -14,5 +14,11 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+// browserSessionPersistence: la sesión se guarda solo mientras la pestaña esté abierta.
+// Al cerrar el navegador hay que volver a iniciar sesión.
+// popupRedirectResolver es necesario para que siga funcionando el botón de Google.
+export const auth = initializeAuth(app, {
+  persistence: browserSessionPersistence,
+  popupRedirectResolver: browserPopupRedirectResolver,
+});
 export const db = getFirestore(app);
