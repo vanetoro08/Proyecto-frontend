@@ -25,6 +25,21 @@
   letter-spacing: -0.03em;
 }
 
+.actualizar {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--color-naranja);
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+}
+
 .ubicacion {
   background: var(--color-crema);
 

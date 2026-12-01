@@ -7,6 +7,9 @@
         {{ sitio() }}
       </span>
     }
+    @if (paso() === 'listo' && desdeCookie()) {
+      <button type="button" class="actualizar" (click)="usarMiUbicacion()">Usar mi ubicación de ahora</button>
+    }
   </div>
 
   @switch (paso()) {
