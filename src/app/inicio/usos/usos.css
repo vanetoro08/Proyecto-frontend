@@ -1,5 +1,7 @@
 .usos {
   padding: 96px 20px;
+  border-block: 1px solid var(--color-cafe);
+  background: var(--color-vainilla);
 
   @media (min-width: 640px) {
     padding: 128px 32px;
@@ -30,8 +32,8 @@
 
 .bajada {
   max-width: 420px;
-  font-size: 21px;
-  color: #57534e;
+  font-size: 19px;
+  color: var(--color-texto);
 
   @media (min-width: 1024px) {
     justify-self: end;
@@ -42,22 +44,17 @@
 .carrusel {
   margin-top: 48px;
   overflow: hidden;
-  padding: 8px;
   border: 1px solid var(--color-cafe);
-  border-radius: 32px;
-  background: var(--color-cafe);
-  box-shadow: 0 14px 0 var(--color-arena);
-
-  @media (min-width: 640px) {
-    padding: 12px;
-  }
+  border-radius: 28px;
+  background: var(--color-crema);
+  /* Misma sombra corrida de .caja en la parte privada */
+  box-shadow: 3px 3px 0 var(--color-cafe);
 }
 
 .carrusel-interior {
   position: relative;
   display: grid;
   overflow: hidden;
-  border-radius: 25px;
   background: var(--color-crema);
 
   @media (min-width: 1024px) {
@@ -73,7 +70,6 @@
   justify-content: space-between;
   min-height: 600px;
   padding: 28px;
-  background: #e0f7fa;
 
   @media (min-width: 640px) {
     padding: 48px;
@@ -98,10 +94,10 @@
   justify-content: center;
   width: 48px;
   height: 48px;
+  border: 1px solid var(--color-cafe);
   border-radius: 16px;
-  background: var(--color-crema);
-  color: var(--color-naranja);
-  box-shadow: 0 8px 18px rgba(93, 61, 38, 0.08);
+  background: var(--color-limon);
+  color: var(--color-cafe);
 
   & app-icono {
     width: 28px;
@@ -126,7 +122,7 @@
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.06em;
-  color: var(--color-tinta);
+  color: var(--color-cafe);
 
   @media (min-width: 640px) {
     font-size: 48px;
@@ -136,8 +132,8 @@
 .texto-diapositiva {
   max-width: 420px;
   margin-top: 24px;
-  font-size: 20px;
-  color: #5e5047;
+  font-size: 19px;
+  color: var(--color-texto);
 }
 
 .controles {
@@ -146,7 +142,7 @@
   justify-content: space-between;
   margin-top: 40px;
   padding-top: 24px;
-  border-top: 1px solid rgba(52, 38, 31, 0.15);
+  border-top: 1px dashed var(--color-cafe);
 }
 
 .puntos {
@@ -156,14 +152,15 @@
 }
 
 .punto {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  background: rgba(52, 38, 31, 0.25);
+  background: var(--color-crema);
   transition: all var(--transicion);
 
   &:hover {
-    background: rgba(52, 38, 31, 0.5);
+    background: var(--color-limon);
   }
 
   /* El punto de la diapositiva que se ve: largo y naranja */
@@ -182,15 +179,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(52, 38, 31, 0.25);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  background: rgba(255, 254, 250, 0.4);
+  background: var(--color-crema);
   transition: background-color var(--transicion);
 
   &:hover {
-    background: var(--color-crema);
+    background: var(--color-limon);
   }
 
   & app-icono {
@@ -208,7 +205,12 @@
   min-height: 600px;
   overflow: hidden;
   padding: 48px 28px;
-  background: var(--color-crema);
+  border-top: 1px dashed var(--color-cafe);
+
+  @media (min-width: 1024px) {
+    border-top: 0;
+    border-left: 1px dashed var(--color-cafe);
+  }
 
   @media (min-width: 640px) {
     padding-inline: 48px;
@@ -218,15 +220,4 @@
     min-height: 560px;
     padding-inline: 56px;
   }
-}
-
-.mancha {
-  position: absolute;
-  top: -96px;
-  right: -96px;
-  width: 320px;
-  height: 320px;
-  border-radius: 9999px;
-  opacity: 0.8;
-  filter: blur(1px);
 }

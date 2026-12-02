@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MenuPublico } from '../menu-publico/menu-publico';
-import { Pie } from '../pie/pie';
 
+// El pie de página ya no va aquí: lo pone el Inicio, para que no salga en login ni en registro
 @Component({
-  imports: [RouterOutlet, MenuPublico, Pie],
+  imports: [RouterOutlet, MenuPublico],
   selector: 'app-layout-publico',
   styleUrl: './layout-publico.css',
   templateUrl: './layout-publico.html',

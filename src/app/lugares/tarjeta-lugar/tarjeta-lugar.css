@@ -50,11 +50,16 @@
 .acciones {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px 14px;
   margin: 8px 4px 0;
 }
 
 .enlace {
+  /* inline-flex hace que el <a> y el <button> se comporten igual
+     y centren el texto dentro de sus 32 px */
+  display: inline-flex;
+  align-items: center;
   min-height: 32px;
   padding: 0;
   border: 0;

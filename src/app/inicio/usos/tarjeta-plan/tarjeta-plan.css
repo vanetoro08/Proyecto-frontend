@@ -5,10 +5,11 @@
   width: 100%;
   max-width: 490px;
   padding: 20px;
-  border: 1px solid var(--color-arena);
-  border-radius: 20px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  /* El color de fondo lo manda cada diapositiva desde usos.html */
   background: var(--color-crema);
-  box-shadow: 0 18px 45px rgba(93, 61, 38, 0.13);
+  box-shadow: 0 3px 0 var(--color-cafe);
 
   @media (min-width: 640px) {
     padding: 28px;
@@ -34,9 +35,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
   background: var(--color-naranja);
-  color: var(--color-crema);
+  color: var(--color-cafe);
 
   & app-icono {
     width: 20px;
@@ -49,7 +51,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
 
 .plan-nombre {
@@ -59,16 +61,16 @@
   line-height: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--color-tinta);
+  color: var(--color-cafe);
 }
 
 .plan-activo {
   padding: 6px 12px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  background: var(--color-agua);
+  background: var(--color-crema);
   font-size: 11px;
   font-weight: 800;
-  color: #376b70;
 }
 
 .plan-cifras {
@@ -83,7 +85,7 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
 
 .plan-monto {
@@ -93,7 +95,7 @@
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.07em;
-  color: var(--color-tinta);
+  color: var(--color-cafe);
 }
 
 .plan-meta {
@@ -102,15 +104,16 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
 
 .plan-barra {
-  height: 12px;
+  height: 14px;
   margin-top: 28px;
   overflow: hidden;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  background: #ece9e3;
+  background: var(--color-crema);
 }
 
 .plan-relleno {
@@ -126,7 +129,7 @@
   justify-content: space-between;
   margin-top: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-arena);
+  border-bottom: 1px dashed var(--color-cafe);
   font-size: 12px;
   line-height: 16px;
   font-weight: 700;
@@ -141,14 +144,14 @@
   & app-icono {
     width: 16px;
     height: 16px;
-    color: var(--color-naranja);
+    color: var(--color-cafe);
   }
 }
 
 .fecha-flecha {
   width: 16px;
   height: 16px;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
 
 .plan-pie {
@@ -159,7 +162,8 @@
 }
 
 .avatar-plan {
-  color: var(--color-texto);
+  border: 1px solid var(--color-cafe);
+  color: var(--color-cafe);
 }
 
 .fondo-beige {
@@ -167,7 +171,7 @@
 }
 
 .avatar-oscuro {
-  background: var(--color-tinta);
+  background: var(--color-cafe);
   color: var(--color-crema);
 }
 
@@ -176,5 +180,5 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-texto-tenue);
+  color: var(--color-texto);
 }

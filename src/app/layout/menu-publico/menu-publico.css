@@ -1,12 +1,12 @@
-/* Barra fija arriba con fondo borroso */
+/* Barra fija arriba, con la misma línea café de la barra privada */
 .barra {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  border-bottom: 1px solid rgba(234, 223, 202, 0.8);
-  background: rgba(255, 254, 250, 0.82);
+  border-bottom: 1px solid var(--color-cafe);
+  background: rgba(255, 254, 250, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -42,10 +42,11 @@
   justify-content: center;
   width: 36px;
   height: 36px;
+  border: 1px solid var(--color-cafe);
   border-radius: 12px;
   background: var(--color-naranja);
-  color: var(--color-crema);
-  box-shadow: 3px 3px 0 var(--color-salmon);
+  color: var(--color-cafe);
+  box-shadow: 2px 2px 0 var(--color-cafe);
   transition: transform var(--transicion);
 
   & app-icono {
@@ -77,9 +78,9 @@
 }
 
 .enlace {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-cafe);
   transition: color var(--transicion);
 
   &:hover {
@@ -87,17 +88,11 @@
   }
 }
 
-/* El botón Registrarme es más pequeño que el botón normal */
+/* Encima de .boton-principal: Registrarme es un poco más pequeño */
 .boton-registro {
-  padding: 10px 20px;
+  min-height: 42px;
+  padding-inline: 18px;
   font-size: 13px;
-  transition: all var(--transicion);
-
-  &:hover {
-    transform: translateY(-2px);
-    background: var(--color-naranja-oscuro);
-    box-shadow: 0 6px 0 var(--color-salmon);
-  }
 
   & app-icono {
     width: 16px;
@@ -117,7 +112,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-arena);
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
   background: var(--color-crema);
 
@@ -137,7 +132,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 20px;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px dashed var(--color-cafe);
   background: var(--color-crema);
 
   @media (min-width: 768px) {
@@ -159,9 +154,7 @@
 
 .boton-movil {
   margin-top: 8px;
-  padding: 12px 20px;
   font-size: 14px;
-  line-height: 20px;
 
   &:hover {
     transform: none;
