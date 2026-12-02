@@ -6,13 +6,15 @@ import { Sesion } from '../auth/sesion';
 import { mensajeDeCampo, mensajeDeError } from '../auth/mensajes';
 import { Usuarios } from '../auth/usuarios';
 import { Avisos } from '../compartido/avisos';
+import { Consentimiento } from '../compartido/consentimiento';
 import { CARGANDO, Carga, conEstado } from '../compartido/estado-carga';
 import { iniciales } from '../compartido/formato';
 import { Icono } from '../compartido/icono/icono';
 import { Viaje } from '../compartido/modelos';
+import { UbicacionRecordada } from '../lugares/ubicacion-recordada';
 import { DatosViajes } from '../viajes/datos-viajes';
 
-// Página /app/perfil: datos de la cuenta, cambiar el nombre y cerrar sesión
+// Página /app/perfil: datos de la cuenta, cambiar el nombre, las cookies y cerrar sesión
 @Component({
   imports: [ReactiveFormsModule, Icono],
   selector: 'app-perfil',
@@ -26,6 +28,11 @@ export class Perfil implements OnInit {
   private datosViajes = inject(DatosViajes);
   private avisos = inject(Avisos);
   private router = inject(Router);
+  private ubicacionRecordada = inject(UbicacionRecordada);
+  protected readonly consentimiento = inject(Consentimiento);
+
+  // Lo que dice la cookie de ubicación al abrir la página; null si no hay
+  protected readonly ubicacion = signal(this.ubicacionRecordada.leer());
 
   protected readonly nombre = this.usuarios.nombreActual;
   protected readonly iniciales = computed(() => iniciales(this.nombre()));
@@ -91,6 +98,18 @@ export class Perfil implements OnInit {
     } finally {
       this.guardando.set(false);
     }
+  }
+
+  protected olvidarUbicacion() {
+    this.ubicacionRecordada.olvidar();
+    this.ubicacion.set(null);
+    this.avisos.mostrar('Listo, olvidamos tu ubicación');
+  }
+
+  protected borrarCookies() {
+    this.consentimiento.reiniciar();
+    this.ubicacion.set(null);
+    this.avisos.mostrar('Borramos tus cookies. Puedes elegir de nuevo en el aviso');
   }
 
   protected async cerrarSesion() {

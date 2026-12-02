@@ -111,8 +111,24 @@
 }
 
 .formulario,
+.cookies,
 .salir {
   padding: 24px;
+}
+
+.cookies {
+  background: var(--color-vainilla);
+}
+
+.botones-cookies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .salir {
