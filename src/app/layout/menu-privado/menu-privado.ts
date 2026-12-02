@@ -8,7 +8,7 @@ interface OpcionMenu {
   icono: NombreIcono;
 }
 
-// Los menús de la parte privada. En computador van a la izquierda; en celular, abajo.
+// Los 4 menús. En computador van a la izquierda; en celular, abajo.
 // Es el mismo <nav>: solo cambia el CSS según el ancho.
 @Component({
   imports: [RouterLink, RouterLinkActive, Icono],
@@ -20,6 +20,7 @@ export class MenuPrivado {
   protected readonly opciones: OpcionMenu[] = [
     { ruta: '/app/viajes', texto: 'Viajes', icono: 'avion' },
     { ruta: '/app/prestamos', texto: 'Préstamos', icono: 'mano-monedas' },
+    { ruta: '/app/resumen', texto: 'Resumen', icono: 'grafica' },
     { ruta: '/app/perfil', texto: 'Mi perfil', icono: 'persona' },
   ];
 }

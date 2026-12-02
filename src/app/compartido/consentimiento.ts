@@ -27,6 +27,14 @@ export class Consentimiento {
     if (decision === 'necesarias') this.alRechazar.forEach((borrar) => borrar());
   }
 
+  // "Borrar mis cookies" en Mi perfil: borra las de preferencias y también la decisión.
+  // Como la decisión vuelve a null, el aviso de cookies aparece otra vez para elegir de nuevo.
+  reiniciar(): void {
+    this.alRechazar.forEach((borrar) => borrar());
+    this.cookies.borrar(COOKIE_DECISION);
+    this.decisionGuardada.set(null);
+  }
+
   // Cada servicio que guarda cookies de preferencias registra cómo borrarlas
   registrarLimpieza(borrar: () => void): void {
     this.alRechazar.push(borrar);

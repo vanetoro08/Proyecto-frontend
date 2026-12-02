@@ -6,15 +6,15 @@ Proyecto final de Técnicas de Programación Frontend, hecho en Angular 22.
 
 ## Integrantes
 
-- Katerinne Ceballos Sepúlveda
-- Nicolás [apellidos]
+- Vanessa Toro Sepulveda
+- Nicolás Agudelo Grajales
 
 ## Cómo ejecutarlo
 
 Se necesita Node.js 20 o superior y Angular CLI (`npm install -g @angular/cli`).
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/vanetoro08/Proyecto-frontend.git
 cd Proyecto-frontend
 npm install
 ng serve

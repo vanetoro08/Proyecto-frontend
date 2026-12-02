@@ -16,6 +16,7 @@ export type NombreIcono =
   | 'flecha-diagonal'
   | 'flecha-izquierda-corta'
   | 'flecha-derecha-corta'
+  | 'grafica'
   | 'instagram'
   | 'linkedin'
   | 'mano-monedas'
