@@ -10,7 +10,7 @@ interface Diapositiva {
   monto: string;
   meta: string;
   fecha: string;
-  colorMancha: string;
+  colorTarjeta: string; // fondo de la tarjeta de ejemplo de cada diapositiva
 }
 
 @Component({
@@ -30,7 +30,7 @@ export class Usos {
       monto: '$1.240',
       meta: 'Meta · 2.000 €',
       fecha: 'Próximo aporte · jueves 14',
-      colorMancha: '#e0f7fa',
+      colorTarjeta: 'var(--color-cielo)',
     },
     {
       titulo: 'Préstamos',
@@ -41,7 +41,7 @@ export class Usos {
       monto: '$75',
       meta: 'Quedan · 2 pagos',
       fecha: 'Próximo recordatorio · lunes 18',
-      colorMancha: '#fff5c1',
+      colorTarjeta: 'var(--color-limon)',
     },
   ];
 

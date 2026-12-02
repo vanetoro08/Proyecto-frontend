@@ -5,7 +5,7 @@
       <div>
         <p class="antetitulo">Dos formas de estar cerca</p>
         <h2 class="titulo-seccion">
-          La cuenta clara deja espacio <span class="resaltado">para lo importante</span>
+          La cuenta clara deja espacio <span class="marcador marcador-cielo">para lo importante</span>
         </h2>
       </div>
       <p class="bajada">
@@ -57,8 +57,8 @@
 
         <!-- Lado derecho: tarjeta de ejemplo -->
         <div class="lado-tarjeta">
-          <div class="mancha" [style.background-color]="diapositiva().colorMancha"></div>
           <app-tarjeta-plan
+            [style.background-color]="diapositiva().colorTarjeta"
             [monto]="diapositiva().monto"
             [meta]="diapositiva().meta"
             [fecha]="diapositiva().fecha"
