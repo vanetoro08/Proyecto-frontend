@@ -3,9 +3,10 @@ import { Hero } from './hero/hero';
 import { Usos } from './usos/usos';
 import { ComoFunciona } from './como-funciona/como-funciona';
 import { Beneficios } from './beneficios/beneficios';
+import { Pie } from '../layout/pie/pie';
 
 @Component({
-  imports: [Hero, Usos, ComoFunciona, Beneficios],
+  imports: [Hero, Usos, ComoFunciona, Beneficios, Pie],
   selector: 'app-inicio',
   templateUrl: './inicio.html',
 })

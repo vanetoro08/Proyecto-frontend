@@ -1,7 +1,6 @@
 .como-funciona {
+  /* Sin fondo propio: se ve el punteado de la página */
   padding: 96px 20px;
-  border-block: 1px solid var(--color-arena);
-  background: rgba(164, 247, 255, 0.3);
 
   @media (min-width: 640px) {
     padding: 128px 32px;
@@ -50,12 +49,23 @@
 .paso {
   position: relative;
   padding: 28px;
-  border: 1px solid rgba(52, 38, 31, 0.15);
-  border-radius: 28px;
-  background: rgba(255, 254, 250, 0.7);
+  /* Igual que .tarjeta de la parte privada */
+  border: 1px solid var(--color-cafe);
+  border-radius: 22px;
+  background: var(--color-crema);
+  box-shadow: 0 3px 0 var(--color-cafe);
+  transition: transform var(--transicion);
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 
   @media (min-width: 640px) {
@@ -75,17 +85,18 @@
   line-height: 40px;
   font-weight: 800;
   letter-spacing: -0.06em;
-  color: var(--color-naranja);
+  color: var(--color-cafe);
 }
 
 .paso-icono {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 24px;
-  background: var(--color-vainilla);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 14px;
+  background: var(--color-limon);
   color: var(--color-cafe);
 }
 

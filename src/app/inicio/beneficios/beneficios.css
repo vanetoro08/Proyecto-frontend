@@ -1,5 +1,7 @@
 .beneficios {
   padding: 96px 20px;
+  border-top: 1px solid var(--color-cafe);
+  background: var(--color-agua);
 
   @media (min-width: 640px) {
     padding: 128px 32px;
@@ -64,6 +66,7 @@
 
 .chip {
   padding: 4px 10px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
   background: var(--color-crema);
   font-size: 10px;
@@ -163,6 +166,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 14px;
+  background: var(--color-crema);
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;
@@ -174,8 +181,10 @@
   justify-content: center;
   width: 24px;
   height: 24px;
+  flex: none;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  background: var(--color-agua);
+  background: var(--color-naranja);
 
   & app-icono {
     width: 14px;

@@ -4,7 +4,7 @@ import { LayoutPrivado } from './layout/layout-privado/layout-privado';
 
 // Rutas de la parte privada. Se descargan solo cuando alguien entra a /app,
 // y con ellas Firebase y el guard.
-// El guard va en el padre, así protege de una vez las 4 páginas hijas.
+// El guard va en el padre, así protege de una vez todas las páginas hijas.
 export const rutasPrivadas: Routes = [
   {
     path: '',
@@ -27,11 +27,6 @@ export const rutasPrivadas: Routes = [
         path: 'prestamos',
         title: 'Préstamos · Vaquita viajera',
         loadComponent: () => import('./prestamos/prestamos').then((m) => m.Prestamos),
-      },
-      {
-        path: 'resumen',
-        title: 'Resumen · Vaquita viajera',
-        loadComponent: () => import('./resumen/resumen').then((m) => m.Resumen),
       },
       {
         path: 'perfil',

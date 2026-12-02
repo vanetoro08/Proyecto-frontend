@@ -1,6 +1,7 @@
 .pie {
-  padding: 48px 20px 32px;
-  border-top: 1px solid var(--color-arena);
+  padding: 64px 20px 32px;
+  border-top: 1px solid var(--color-cafe);
+  background: var(--color-crema);
 
   @media (min-width: 640px) {
     padding-inline: 32px;
@@ -11,7 +12,7 @@
   display: grid;
   gap: 40px;
   padding-bottom: 48px;
-  border-bottom: 1px solid var(--color-arena);
+  border-bottom: 1px dashed var(--color-cafe);
 
   @media (min-width: 640px) {
     grid-template-columns: 1fr 1fr;
@@ -35,9 +36,11 @@
   justify-content: center;
   width: 36px;
   height: 36px;
+  border: 1px solid var(--color-cafe);
   border-radius: 12px;
   background: var(--color-naranja);
-  color: var(--color-crema);
+  color: var(--color-cafe);
+  box-shadow: 2px 2px 0 var(--color-cafe);
 
   & app-icono {
     width: 20px;
@@ -110,15 +113,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--color-arena);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-cafe);
   border-radius: 9999px;
-  transition: all var(--transicion);
+  background: var(--color-limon);
+  box-shadow: 0 2px 0 var(--color-cafe);
+  transition: transform var(--transicion);
+
+  /* La segunda red va en azul */
+  &:nth-child(2) {
+    background: var(--color-cielo);
+  }
 
   &:hover {
-    border-color: var(--color-naranja);
-    background: var(--color-vainilla);
+    transform: translateY(-2px);
   }
 
   & app-icono {
@@ -133,9 +142,9 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 24px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--color-texto-tenue);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-texto);
 
   @media (min-width: 640px) {
     flex-direction: row;
@@ -167,10 +176,10 @@
   max-height: 90vh;
   overflow: auto;
   padding: 28px;
-  border: 1px solid var(--color-arena);
+  border: 1px solid var(--color-cafe);
   border-radius: 28px;
   background: var(--color-crema);
-  box-shadow: 0 25px 80px rgba(52, 38, 31, 0.25);
+  box-shadow: 3px 3px 0 var(--color-cafe);
 
   .antetitulo {
     letter-spacing: 0.18em;

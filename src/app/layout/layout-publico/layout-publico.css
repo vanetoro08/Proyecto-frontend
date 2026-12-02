@@ -1,7 +1,7 @@
+/* El fondo punteado lo pone la clase global .fondo-punteado, igual que en la parte privada */
 .marco {
   min-height: 100dvh;
+  /* las notas flotantes de las tarjetas no crean scroll horizontal */
   overflow: hidden;
-  /* las manchas de color no crean scroll horizontal */
-  background: var(--color-crema);
   color: var(--color-cafe);
 }
