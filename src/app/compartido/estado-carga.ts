@@ -18,9 +18,7 @@ export function conEstado<T>() {
     fuente.pipe(
       map((datos): Carga<T> => ({ estado: 'listo', datos })),
       startWith<Carga<T>>(CARGANDO),
-      catchError((error: unknown) => {
-        console.error(error);
-        return of<Carga<T>>({ estado: 'error', mensaje: mensajeDeError(error) });
-      }),
+      // El motivo se le muestra a la persona en la página; no hace falta imprimirlo en la consola
+      catchError((error: unknown) => of<Carga<T>>({ estado: 'error', mensaje: mensajeDeError(error) })),
     );
 }

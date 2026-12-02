@@ -58,6 +58,34 @@
       }
     </form>
 
+    <section class="caja cookies" aria-labelledby="titulo-cookies-perfil">
+      <h2 id="titulo-cookies-perfil" class="subtitulo">Tus cookies</h2>
+      @switch (consentimiento.decision()) {
+        @case ('todas') {
+          <p class="ayuda">Aceptaste todas las cookies.</p>
+          @if (ubicacion(); as guardada) {
+            <p class="ayuda">Recordamos tu última ubicación: {{ guardada.sitio }}.</p>
+          } @else {
+            <p class="ayuda">Todavía no tenemos ninguna ubicación guardada.</p>
+          }
+        }
+        @case ('necesarias') {
+          <p class="ayuda">Elegiste solo las necesarias: guardamos tu decisión y nada más.</p>
+        }
+        @default {
+          <p class="ayuda">Aún no has elegido. Usa el aviso de cookies de abajo.</p>
+        }
+      }
+      <div class="botones-cookies">
+        @if (ubicacion()) {
+          <button type="button" class="boton-secundario" (click)="olvidarUbicacion()">Olvidar mi ubicación</button>
+        }
+        @if (consentimiento.decision()) {
+          <button type="button" class="boton-secundario" (click)="borrarCookies()">Borrar mis cookies</button>
+        }
+      </div>
+    </section>
+
     <section class="caja salir" aria-labelledby="titulo-salir">
       <h2 id="titulo-salir" class="subtitulo">¿Te vas?</h2>
       <p class="ayuda">Tus viajes y aportes quedan guardados para cuando vuelvas.</p>
