@@ -40,4 +40,9 @@ export class UbicacionRecordada {
     const redondeado = { lat: +centro.lat.toFixed(4), lng: +centro.lng.toFixed(4) };
     this.cookies.guardar(COOKIE_UBICACION, JSON.stringify({ centro: redondeado, sitio }), DIAS);
   }
+
+  // "Olvidar mi ubicación" en Mi perfil
+  olvidar(): void {
+    this.cookies.borrar(COOKIE_UBICACION);
+  }
 }
