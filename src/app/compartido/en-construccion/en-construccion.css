@@ -1,0 +1,19 @@
+.pagina {
+  padding: 40px 28px;
+  border: 1.5px dashed var(--color-cafe);
+  border-radius: 28px;
+  text-align: center;
+}
+
+.titulo {
+  margin-top: 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.aviso {
+  margin-top: 8px;
+  color: var(--color-texto);
+}

@@ -1,0 +1,136 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conSesion() {
+      return request.auth != null;
+    }
+
+    function miCorreo() {
+      return request.auth.token.email.lower();
+    }
+
+    // Campos que cambia una escritura
+    function cambia() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // Cada persona solo puede leer y escribir su propio perfil
+    match /Usuarios/{userId} {
+      allow read, write: if conSesion() && request.auth.uid == userId;
+    }
+
+    match /Viajes/{viajeId} {
+      function participante() {
+        return request.auth.uid in resource.data.participantes;
+      }
+
+      // Lo leen los participantes y quienes tienen una invitación pendiente
+      allow read: if conSesion() && (participante() || miCorreo() in resource.data.invitados);
+
+      // Quien lo crea queda como único participante y con la vaquita en cero
+      allow create: if conSesion()
+        && request.resource.data.creadorId == request.auth.uid
+        && request.resource.data.participantes == [request.auth.uid]
+        && request.resource.data.recaudado == 0
+        && request.resource.data.meta > 0
+        && request.resource.data.aportePorPersona > 0;
+
+      allow update: if conSesion() && (
+        // Un participante aporta: solo sube el total recaudado
+        (participante()
+          && cambia().hasOnly(['recaudado'])
+          && request.resource.data.recaudado > resource.data.recaudado)
+        ||
+        // Un invitado responde: sale de invitados y, si acepta, entra a participantes
+        (miCorreo() in resource.data.invitados
+          && !(miCorreo() in request.resource.data.invitados)
+          && cambia().hasOnly(['invitados', 'participantes', 'nombres'])
+          && request.resource.data.participantes.size() <= resource.data.participantes.size() + 1)
+      );
+
+      // Aportes: solo los participantes los ven y cada quien registra los suyos
+      match /Aportes/{aporteId} {
+        function esParticipante() {
+          return request.auth.uid in get(/databases/$(database)/documents/Viajes/$(viajeId)).data.participantes;
+        }
+
+        allow read: if conSesion() && esParticipante();
+        allow create: if conSesion()
+          && esParticipante()
+          && request.resource.data.usuarioId == request.auth.uid
+          && request.resource.data.monto > 0;
+      }
+    }
+
+    match /Invitaciones/{invitacionId} {
+      // La ve quien la recibe y quien la mandó
+      allow read: if conSesion()
+        && (resource.data.paraEmail == miCorreo() || resource.data.deUsuarioId == request.auth.uid);
+
+      // El id debe ser "<viajeId>_<correo>" para que no haya invitaciones repetidas
+      allow create: if conSesion()
+        && request.resource.data.deUsuarioId == request.auth.uid
+        && request.resource.data.estado == 'pendiente'
+        && invitacionId == request.resource.data.viajeId + '_' + request.resource.data.paraEmail;
+
+      // Solo quien la recibe la responde, y solo cambia el estado
+      allow update: if conSesion()
+        && resource.data.paraEmail == miCorreo()
+        && resource.data.estado == 'pendiente'
+        && cambia().hasOnly(['estado'])
+        && request.resource.data.estado in ['aceptada', 'rechazada'];
+    }
+
+    match /Prestamos/{prestamoId} {
+      function esAutor() {
+        return request.auth.uid == resource.data.autorId;
+      }
+      function esContraparte() {
+        return request.auth.uid == resource.data.contraparteId;
+      }
+      // Si el autor pidió, debe el autor; si ofreció prestar, debe quien aceptó
+      function esDeudor() {
+        return (resource.data.tipo == 'pedir' && esAutor())
+          || (resource.data.tipo == 'prestar' && esContraparte());
+      }
+
+      // Las publicaciones abiertas las ve cualquiera con sesión; las demás, solo los dos involucrados
+      allow read: if conSesion()
+        && (resource.data.estado == 'esperando' || esAutor() || esContraparte());
+
+      allow create: if conSesion()
+        && request.resource.data.autorId == request.auth.uid
+        && request.resource.data.estado == 'esperando'
+        && request.resource.data.contraparteId == null
+        && request.resource.data.cuotasPagadas == 0
+        && request.resource.data.monto > 0
+        && request.resource.data.tipo in ['pedir', 'prestar']
+        && request.resource.data.cuotas in [1, 2, 3, 6, 12];
+
+      allow update: if conSesion() && (
+        // Otra persona acepta: queda como contraparte
+        (resource.data.estado == 'esperando'
+          && !esAutor()
+          && request.resource.data.estado == 'activo'
+          && request.resource.data.contraparteId == request.auth.uid
+          && cambia().hasOnly(['estado', 'contraparteId', 'contraparteNombre', 'aceptadoEn']))
+        ||
+        // El autor cancela lo que nadie ha aceptado
+        (resource.data.estado == 'esperando'
+          && esAutor()
+          && request.resource.data.estado == 'cancelado'
+          && cambia().hasOnly(['estado']))
+        ||
+        // Quien debe registra una cuota: sube de a una y con la última queda pagado
+        (resource.data.estado == 'activo'
+          && esDeudor()
+          && request.resource.data.cuotasPagadas == resource.data.cuotasPagadas + 1
+          && cambia().hasOnly(['cuotasPagadas', 'estado'])
+          && request.resource.data.estado
+            == (request.resource.data.cuotasPagadas == resource.data.cuotas ? 'pagado' : 'activo'))
+      );
+    }
+  }
+}

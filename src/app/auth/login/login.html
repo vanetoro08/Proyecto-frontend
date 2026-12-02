@@ -1,0 +1,54 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario-cuenta" novalidate>
+  <h2 class="cuenta-titulo">Iniciar sesión</h2>
+  @if (sesionAbierta(); as correo) {
+    <div class="sesion-abierta" role="status">
+      <p>Ya tienes una sesión abierta como <strong>{{ correo }}</strong>.</p>
+      <div class="sesion-botones">
+        <button type="button" class="boton-cuenta" (click)="continuar()">Continuar</button>
+        <button type="button" class="cambiar-cuenta" (click)="usarOtraCuenta()">Usar otra cuenta</button>
+      </div>
+    </div>
+  }
+  <div class="redes-cuenta">
+    <app-boton-google etiqueta="Iniciar sesión con Google" [deshabilitado]="enviando()" (presionado)="entrarConGoogle()" />
+  </div>
+  <p class="cuenta-texto">Usa tu correo y contraseña</p>
+
+  <label class="campo-cuenta" [class.invalido]="!!error('email')">
+    <app-icono nombre="correo" />
+    <span class="solo-lector">Correo</span>
+    <input
+      type="email"
+      formControlName="email"
+      placeholder="Correo"
+      autocomplete="email"
+      [attr.aria-invalid]="!!error('email')"
+      [attr.aria-describedby]="error('email') ? 'error-login-email' : null"
+    />
+  </label>
+  @if (error('email'); as mensaje) {
+    <p id="error-login-email" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <label class="campo-cuenta" [class.invalido]="!!error('password')">
+    <app-icono nombre="candado" />
+    <span class="solo-lector">Contraseña</span>
+    <input
+      type="password"
+      formControlName="password"
+      placeholder="Contraseña"
+      autocomplete="current-password"
+      [attr.aria-invalid]="!!error('password')"
+      [attr.aria-describedby]="error('password') ? 'error-login-password' : null"
+    />
+  </label>
+  @if (error('password'); as mensaje) {
+    <p id="error-login-password" class="campo-error">{{ mensaje }}</p>
+  }
+
+  <button type="submit" class="boton-cuenta" [disabled]="formulario.invalid || enviando()">
+    {{ enviando() ? 'Entrando...' : 'Iniciar sesión' }}
+  </button>
+
+  <p class="cambiar-formulario">¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+</form>

@@ -1,0 +1,149 @@
+/* Fondo con puntitos en toda la parte privada */
+.privado {
+  min-height: 100vh;
+  background-color: var(--color-crema);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-cafe) 4.5%, transparent) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  color: var(--color-cafe);
+}
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-cafe);
+  background: var(--color-crema);
+
+  @media (min-width: 900px) {
+    padding: 16px 32px;
+  }
+}
+
+/* Logo, igual al del menú público */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover .marca-icono {
+    transform: rotate(-6deg);
+  }
+}
+
+.marca-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--color-naranja);
+  color: var(--color-crema);
+  box-shadow: 3px 3px 0 var(--color-salmon);
+  transition: transform var(--transicion);
+
+  & app-icono {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.marca-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cuenta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* En celular no cabe el saludo; queda solo el avatar */
+.saludo {
+  display: none;
+  font-size: 14px;
+
+  @media (min-width: 640px) {
+    display: inline;
+  }
+}
+
+.avatar-cuenta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-limon);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.salir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  & app-icono {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* En celular queda solo el ícono; el aria-label lo nombra */
+  .salir-texto {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    padding: 0 18px;
+
+    .salir-texto {
+      display: inline;
+    }
+  }
+}
+
+/* Menú y página lado a lado en computador */
+.cuerpo {
+  max-width: 1360px;
+  margin-inline: auto;
+
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 36px;
+    padding: 36px 32px 64px;
+  }
+}
+
+/* En celular deja espacio abajo para la barra del menú */
+.contenido {
+  min-width: 0;
+  padding: 20px 18px 110px;
+
+  @media (min-width: 900px) {
+    padding: 0;
+  }
+}

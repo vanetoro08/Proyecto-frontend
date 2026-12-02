@@ -1,0 +1,203 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.volver {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+
+  & app-icono {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.encabezado {
+  position: relative;
+  max-width: 900px;
+
+  .antetitulo {
+    color: var(--color-cafe);
+  }
+}
+
+.intro {
+  max-width: 520px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+/* El post-it solo cabe en pantallas anchas */
+.consejo {
+  display: none;
+
+  @media (min-width: 1000px) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    width: 200px;
+  }
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 900px;
+  padding: 24px 20px;
+  transition: background-color var(--transicion);
+
+  @media (min-width: 640px) {
+    padding: 30px;
+  }
+
+  /* Lo activa "¡Cámbialo acá!" */
+  &.tema-agua {
+    background: var(--color-agua);
+  }
+}
+
+/* Como en el taller: etiqueta a la izquierda y campo a la derecha.
+   En celular la etiqueta pasa arriba del campo. */
+.fila {
+  display: grid;
+  gap: 8px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+}
+
+.etiqueta {
+  font-size: 14px;
+  font-weight: 800;
+
+  @media (min-width: 640px) {
+    padding-top: 14px;
+  }
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.con-boton {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  .campo-privado {
+    flex: 1 1 200px;
+  }
+}
+
+.decorar {
+  background: var(--color-limon);
+}
+
+.ayuda {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--color-vainilla);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px dashed var(--color-cafe);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-cafe);
+  cursor: pointer;
+
+  & app-icono {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.invitados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quitar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-cafe);
+  cursor: pointer;
+
+  & app-icono {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-cafe) 10%, transparent);
+  }
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1.5px dashed var(--color-cafe);
+}
+
+.tema {
+  font-size: 13px;
+}
+
+.cambiar {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-cafe);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--color-naranja);
+  text-decoration-thickness: 3px;
+  cursor: pointer;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

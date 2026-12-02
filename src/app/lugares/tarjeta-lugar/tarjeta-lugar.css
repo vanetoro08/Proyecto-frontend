@@ -1,0 +1,90 @@
+.postal {
+  height: 100%;
+  cursor: grab;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 18px;
+  background: var(--color-crema);
+}
+
+.foto {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-cielo);
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Etiqueta de la distancia, como una estampilla */
+.distancia {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 8px;
+  background: var(--color-limon);
+  font-size: 12px;
+  font-weight: 800;
+  rotate: 4deg;
+}
+
+.nombre {
+  margin: 10px 4px 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.descripcion {
+  margin: 2px 4px 0;
+  font-size: 13px;
+  color: var(--color-texto);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 4px 0;
+}
+
+.enlace {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--color-naranja);
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+}
+
+/* Alternativa al arrastre: sirve con teclado y en celular */
+.agregar {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 10px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+
+  &.en-lista {
+    background: var(--color-agua);
+    cursor: default;
+  }
+}

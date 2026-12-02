@@ -1,0 +1,220 @@
+.columnas {
+  display: grid;
+  gap: 28px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+
+  .antetitulo {
+    color: var(--color-cafe);
+  }
+}
+
+.formulario {
+  position: relative;
+  padding: 24px 20px;
+  background: var(--color-agua);
+
+  @media (min-width: 640px) {
+    padding: 28px;
+  }
+}
+
+.nota {
+  position: absolute;
+  top: -18px;
+  right: 24px;
+  font-size: 13px;
+}
+
+/* Los dos radios se ven como un interruptor de dos lados */
+.interruptor {
+  display: inline-flex;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 9999px;
+  background: var(--color-vainilla);
+
+  & label {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.activo {
+      border-color: var(--color-cafe);
+      background: var(--color-naranja);
+      font-weight: 800;
+    }
+
+    /* Con teclado se ve dónde está el foco */
+    &:has(input:focus-visible) {
+      outline: 3px solid var(--color-cielo);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px 24px;
+  margin-top: 22px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.etiqueta {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cuotas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcion-cuota {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 14px;
+  background: var(--color-crema);
+  cursor: pointer;
+
+  &.activa {
+    background: var(--color-naranja);
+    font-weight: 800;
+    box-shadow: 0 2px 0 var(--color-cafe);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--color-cielo);
+    outline-offset: 2px;
+  }
+}
+
+.vista-previa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1.5px dashed var(--color-cafe);
+  border-radius: 20px;
+  background: var(--color-vainilla);
+}
+
+.pequeno {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cuota {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.titulo-bloque {
+  margin-bottom: 16px;
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vacio {
+  gap: 6px;
+  padding: 24px;
+
+  & span {
+    max-width: 320px;
+    font-size: 14px;
+    color: var(--color-texto);
+  }
+}
+
+.cuentas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 20px 20px;
+  background: var(--color-limon);
+
+  .titulo-bloque {
+    margin-bottom: 0;
+  }
+}
+
+.vacio-texto {
+  font-size: 14px;
+}
+
+.esqueleto {
+  display: block;
+  height: 110px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, var(--color-arena), var(--color-vainilla), var(--color-arena));
+  background-size: 200% 100%;
+  animation: brillo 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.problema {
+  padding: 14px;
+  border: 1px solid var(--color-ladrillo);
+  border-radius: 14px;
+  background: var(--color-durazno);
+  font-size: 14px;
+}

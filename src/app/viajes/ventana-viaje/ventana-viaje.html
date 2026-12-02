@@ -1,0 +1,105 @@
+<dialog #dialogo class="ventana" aria-labelledby="titulo-ventana" (close)="cerrar.emit()" (click)="alHacerClic($event)">
+  <div class="contenido">
+    @if (avance() > 0 && !completa()) {
+      <p class="post-it nota" aria-hidden="true">¡Ya llevan el {{ avance() }}%!</p>
+    }
+
+    <header class="cabeza">
+      <div>
+        <p class="antetitulo">{{ viaje().lugar }}</p>
+        <h2 id="titulo-ventana" class="titulo"><span class="marcador marcador-cielo">{{ viaje().nombre }}</span></h2>
+      </div>
+      <button type="button" class="cerrar" (click)="cerrarVentana()" aria-label="Cerrar resumen del viaje">
+        <app-icono nombre="equis" />
+      </button>
+    </header>
+
+    <section class="meta">
+      <svg class="cerdito" viewBox="0 0 24 24" role="img" [attr.aria-label]="'Alcancía llena al ' + avance() + ' por ciento'">
+        <defs>
+          <clipPath id="relleno-alcancia">
+            <rect x="0" [attr.y]="yRelleno()" width="24" height="24" />
+          </clipPath>
+        </defs>
+        <path class="cuerpo" d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+        <path class="lleno" clip-path="url(#relleno-alcancia)" d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+        <path class="trazo" d="M16 10h.01M2 8v1a2 2 0 0 0 2 2h1" />
+      </svg>
+      <div>
+        <p>Llevan</p>
+        <p class="cifra">{{ viaje().recaudado | dinero: viaje().moneda }}</p>
+        <p>
+          de {{ viaje().meta | dinero: viaje().moneda }}
+          @if (!completa()) {
+            · faltan <strong>{{ falta() | dinero: viaje().moneda }}</strong>
+          }
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="subtitulo">Quiénes van</h3>
+      <ul class="personas">
+        @for (persona of personas(); track persona.clave) {
+          <li class="persona">
+            <span class="avatar-grande" [class.pendiente]="persona.estado === 'pendiente'" aria-hidden="true">
+              {{ persona.iniciales }}
+            </span>
+            <span class="nombre">{{ persona.nombre }}</span>
+            @switch (persona.estado) {
+              @case ('completo') {
+                <span class="chip completo">Completo</span>
+              }
+              @case ('aportando') {
+                <span class="aporte">
+                  <strong>{{ persona.puso | dinero: viaje().moneda }}</strong>
+                  de {{ viaje().aportePorPersona | dinero: viaje().moneda }}
+                </span>
+              }
+              @case ('pendiente') {
+                <span class="chip pendiente">Aún no responde</span>
+              }
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    @if (completa()) {
+      <p class="celebracion" role="status">
+        <app-icono nombre="check-circulo" />
+        Juntaron todo. ¡Ya pueden viajar!
+      </p>
+    } @else {
+      <form class="caja aportar" [formGroup]="formulario" (ngSubmit)="aportar()" novalidate>
+        <label for="monto-aporte" class="etiqueta">¿Cuánto le echas a la vaquita?</label>
+        @if (meFalta() > 0) {
+          <p id="ayuda-monto" class="ayuda">Te faltan {{ meFalta() | dinero: viaje().moneda }} para completar tu parte</p>
+        }
+        <div class="fila">
+          <input
+            id="monto-aporte"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            class="campo-privado"
+            placeholder="Monto"
+            [formControl]="monto"
+            [attr.aria-invalid]="!!errorMonto()"
+            [attr.aria-describedby]="errorMonto() ? 'error-monto' : 'ayuda-monto'"
+          />
+          <button type="submit" class="boton-principal" [disabled]="enviando()">
+            {{ enviando() ? 'Guardando…' : 'Realizar aporte' }}
+          </button>
+        </div>
+        @if (errorMonto(); as mensaje) {
+          <p id="error-monto" class="campo-error">{{ mensaje }}</p>
+        }
+        <p class="prestamo">
+          ¿No te alcanza?
+          <a routerLink="/app/prestamos" [queryParams]="{ motivo: 'Mi aporte para ' + viaje().nombre }">Pide prestado</a>
+        </p>
+      </form>
+    }
+  </div>
+</dialog>

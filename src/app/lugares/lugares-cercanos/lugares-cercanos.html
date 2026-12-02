@@ -1,0 +1,93 @@
+<section class="caja lugares" aria-labelledby="titulo-lugares">
+  <div class="cabeza">
+    <h2 id="titulo-lugares" class="titulo">Lugares cerca de ti</h2>
+    @if (paso() === 'listo' && sitio()) {
+      <span class="chip ubicacion">
+        <app-icono nombre="ubicacion" />
+        {{ sitio() }}
+      </span>
+    }
+    @if (paso() === 'listo' && desdeCookie()) {
+      <button type="button" class="actualizar" (click)="usarMiUbicacion()">Usar mi ubicación de ahora</button>
+    }
+  </div>
+
+  @switch (paso()) {
+    @case ('pidiendo') {
+      <div class="aviso">
+        <h3 class="aviso-titulo">¿Te mostramos lugares cerca?</h3>
+        <p>Usamos tu ubicación solo para recomendarte sitios turísticos cercanos.</p>
+        <div class="botones">
+          <button type="button" class="boton-principal" (click)="usarMiUbicacion()">
+            <app-icono nombre="ubicacion" />
+            Usar mi ubicación
+          </button>
+          <button type="button" class="boton-secundario" (click)="prefieroBuscar()">Prefiero buscar yo</button>
+        </div>
+      </div>
+    }
+    @case ('ubicando') {
+      <p class="estado" role="status">Buscando tu ubicación…</p>
+    }
+    @case ('cargando') {
+      <p class="estado" role="status">Buscando lugares…</p>
+      <div class="rejilla" aria-hidden="true">
+        <span class="esqueleto"></span>
+        <span class="esqueleto"></span>
+        <span class="esqueleto"></span>
+      </div>
+    }
+    @case ('denegado') {
+      <div class="aviso">
+        <h3 class="aviso-titulo">No pudimos ver tu ubicación</h3>
+        <p>No pasa nada. Busca el destino que tengas en mente, o activa la ubicación en tu navegador y recarga la página.</p>
+      </div>
+    }
+    @case ('error') {
+      <div class="aviso problema" role="alert">
+        <p>{{ mensajeError() }}</p>
+        <button type="button" class="boton-secundario" (click)="reintentar()">Reintentar</button>
+      </div>
+    }
+  }
+
+  <!-- El buscador está siempre, menos mientras se pide el permiso o se carga -->
+  @if (paso() === 'buscar' || paso() === 'denegado' || paso() === 'listo' || paso() === 'error') {
+    <form class="buscador" [formGroup]="formularioBusqueda" (ngSubmit)="buscar()" role="search" novalidate>
+      <label for="buscar-destino" class="solo-lector">Buscar otro destino</label>
+      <input
+        id="buscar-destino"
+        type="search"
+        class="campo-privado"
+        placeholder="¿Tienes otro destino en mente? Búscalo"
+        [formControl]="busqueda"
+      />
+      <button type="submit" class="boton-secundario">Buscar</button>
+    </form>
+  }
+
+  @if (paso() === 'listo') {
+    @if (centro(); as centro) {
+      <app-mapa-lugares [centro]="centro" [lugares]="lugares()" [enfocado]="enfocado()" />
+    }
+
+    @if (lugares().length > 0) {
+      <p class="pista">Arrastra las postales a Mi lista.</p>
+      <ul class="rejilla" [appListaArrastrable]="opcionesPostales">
+        @for (lugar of lugares(); track lugar.id) {
+          <!-- data-lugar lleva los datos del lugar, como data-horas en el taller -->
+          <li [attr.data-lugar]="lugar | json">
+            <app-tarjeta-lugar
+              [lugar]="lugar"
+              [enLista]="miLista.tiene(lugar.id)"
+              (verEnMapa)="enfocar(lugar)"
+              (agregar)="agregar(lugar)"
+            />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="estado">No encontramos lugares de interés a menos de 10 km. Prueba buscando otro destino.</p>
+    }
+  }
+</section>

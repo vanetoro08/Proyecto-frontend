@@ -1,0 +1,70 @@
+<section id="usos" class="usos">
+  <div class="usos-contenedor">
+    <!-- Título de la sección -->
+    <div class="reveal encabezado">
+      <div>
+        <p class="antetitulo">Dos formas de estar cerca</p>
+        <h2 class="titulo-seccion">
+          La cuenta clara deja espacio <span class="resaltado">para lo importante</span>
+        </h2>
+      </div>
+      <p class="bajada">
+        Porque organizarse entre conocidos no debería sentirse como hacer
+        trámites. Solo como ponerse de acuerdo.
+      </p>
+    </div>
+
+    <!-- Carrusel -->
+    <div class="reveal reveal-delay-1 carrusel">
+      <div class="carrusel-interior">
+        <!-- Lado izquierdo: texto de la diapositiva -->
+        <div class="lado-texto">
+          <div>
+            <div class="fila-superior">
+              <span class="icono-diapositiva">
+                <app-icono [nombre]="diapositiva().icono" [grosor]="1.8" />
+              </span>
+              <span class="pagina">{{ diapositiva().pagina }}</span>
+            </div>
+            <h3 class="titulo-diapositiva">{{ diapositiva().titulo }}</h3>
+            <p class="texto-diapositiva">{{ diapositiva().texto }}</p>
+          </div>
+
+          <div class="controles">
+            <!-- Puntos -->
+            <div class="puntos">
+              @for (item of diapositivas; track item.titulo; let i = $index) {
+                <button
+                  type="button"
+                  (click)="irA(i)"
+                  class="punto"
+                  [class.activo]="actual() === i"
+                  [attr.aria-label]="'Ver ' + item.titulo"
+                ></button>
+              }
+            </div>
+            <!-- Flechas -->
+            <div class="flechas">
+              <button type="button" (click)="anterior()" class="flecha" aria-label="Anterior">
+                <app-icono nombre="flecha-izquierda-corta" />
+              </button>
+              <button type="button" (click)="siguiente()" class="flecha" aria-label="Siguiente">
+                <app-icono nombre="flecha-derecha-corta" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lado derecho: tarjeta de ejemplo -->
+        <div class="lado-tarjeta">
+          <div class="mancha" [style.background-color]="diapositiva().colorMancha"></div>
+          <app-tarjeta-plan
+            [monto]="diapositiva().monto"
+            [meta]="diapositiva().meta"
+            [fecha]="diapositiva().fecha"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

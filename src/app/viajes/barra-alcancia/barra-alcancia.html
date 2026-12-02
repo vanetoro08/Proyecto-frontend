@@ -1,0 +1,14 @@
+<div
+  class="barra"
+  [class.completa]="completa()"
+  role="progressbar"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [attr.aria-valuenow]="porcentaje()"
+  [attr.aria-label]="etiqueta()"
+>
+  <span class="relleno" [style.width.%]="porcentaje()"></span>
+  <span class="alcancia" [style.left]="posicion()">
+    <app-icono nombre="alcancia" />
+  </span>
+</div>

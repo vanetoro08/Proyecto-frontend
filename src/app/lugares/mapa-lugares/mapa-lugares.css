@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.mapa {
+  height: 260px;
+  border: 1px solid var(--color-cafe);
+  border-radius: 18px;
+  /* Leaflet pone capas con z-index altos; así no tapan el encabezado fijo */
+  isolation: isolate;
+
+  @media (min-width: 900px) {
+    height: 300px;
+  }
+}

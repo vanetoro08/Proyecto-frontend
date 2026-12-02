@@ -1,0 +1,30 @@
+<div class="privado">
+  <header class="encabezado">
+    <a routerLink="/app/viajes" class="marca">
+      <span class="marca-icono">
+        <app-icono nombre="corazon" [grosor]="2.3" />
+      </span>
+      <span class="marca-nombre">Vaquita viajera</span>
+    </a>
+
+    <div class="cuenta">
+      @if (nombre()) {
+        <span class="saludo">Hola, <strong>{{ nombre() }}</strong></span>
+        <span class="avatar-cuenta" aria-hidden="true">{{ iniciales() }}</span>
+      }
+      <button type="button" class="salir" (click)="cerrarSesion()" aria-label="Cerrar sesión">
+        <app-icono nombre="salir" />
+        <span class="salir-texto">Cerrar sesión</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <app-menu-privado />
+    <main class="contenido">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-aviso-cookies />
+</div>
